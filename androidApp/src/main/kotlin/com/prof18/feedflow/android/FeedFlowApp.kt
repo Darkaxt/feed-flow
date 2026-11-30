@@ -2,11 +2,13 @@ package com.prof18.feedflow.android
 
 import android.app.Application
 import android.content.Context
+import android.os.Build
 import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.coroutineScope
+import co.touchlab.kermit.Logger
 import coil3.ImageLoader
 import coil3.PlatformContext
 import coil3.SingletonImageLoader
@@ -38,11 +40,15 @@ import com.prof18.feedflow.shared.domain.feed.PendingReadStatusActionRetrier
 import com.prof18.feedflow.shared.domain.feedsync.FeedSyncRepository
 import com.prof18.feedflow.shared.domain.notification.ArticleNotifier
 import com.prof18.feedflow.shared.domain.notification.Notifier
+import com.prof18.feedflow.shared.domain.notification.ReadNotificationResolver
 import com.prof18.feedflow.shared.domain.recovery.FeedRecoveryRepository
 import com.prof18.feedflow.shared.domain.recovery.WebsiteProfileCleaner
 import com.prof18.feedflow.shared.domain.tts.ReaderSpeechText
 import com.prof18.feedflow.shared.presentation.WidgetRefreshState
 import com.prof18.feedflow.shared.presentation.WidgetUpdater
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import org.koin.android.ext.koin.androidContext
@@ -63,9 +69,18 @@ open class FeedFlowApp : Application(), SingletonImageLoader.Factory {
     private val appForegroundState by inject<AppForegroundState>()
     private val browserManager by inject<BrowserManager>()
     private val pendingReadStatusActionRetrier by inject<PendingReadStatusActionRetrier>()
+    private val androidNotifier by inject<AndroidNotifier>()
+    private val readNotificationResolver by inject<ReadNotificationResolver>()
+    private val readNotificationLogger by inject<Logger>(parameters = { parametersOf("ReadNotifications") })
 
     override fun onCreate() {
         super.onCreate()
+
+        // The system can create the Application in a process that isn't the app's own, such as a WebView
+        // zygote child without network access, where RevenueCat refuses to start.
+        if (!isMainProcess()) {
+            return
+        }
 
         val isGooglePlayFlavor = when (BuildConfig.FLAVOR) {
             "googlePlay" -> true
@@ -84,7 +99,7 @@ open class FeedFlowApp : Application(), SingletonImageLoader.Factory {
             isIcloudSyncEnabled = false,
             appVersion = BuildConfig.VERSION_NAME,
             platformName = "Android",
-            platformVersion = "${android.os.Build.VERSION.RELEASE} - API ${android.os.Build.VERSION.SDK_INT}",
+            platformVersion = "${Build.VERSION.RELEASE} - API ${Build.VERSION.SDK_INT}",
         )
 
         RevenueCatSupport.configure(
@@ -174,6 +189,7 @@ open class FeedFlowApp : Application(), SingletonImageLoader.Factory {
         feedDownloadWorkerEnqueuer.enqueueWork()
 
         with(ProcessLifecycleOwner.get()) {
+            lifecycle.coroutineScope.launch(Dispatchers.Default) { dismissReadNotifications() }
             lifecycle.addObserver(
                 object : DefaultLifecycleObserver {
                     override fun onStart(owner: LifecycleOwner) {
@@ -209,6 +225,25 @@ open class FeedFlowApp : Application(), SingletonImageLoader.Factory {
             )
         }
     }
+
+    // Every write to the articles is a chance that a posted notification has nothing unread left.
+    private suspend fun dismissReadNotifications() {
+        readNotificationResolver.changes().collectLatest {
+            try {
+                androidNotifier.dismissReadNotifications(readNotificationResolver::staleTags)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (e: Exception) {
+                // The next change tries again.
+                readNotificationLogger.e(e) { "Failed to dismiss notifications of read articles" }
+            }
+        }
+    }
+
+    // Application.getProcessName() is API 28+. Older versions have no reports of the secondary-process crash,
+    // so they are treated as the main process.
+    private fun isMainProcess(): Boolean =
+        Build.VERSION.SDK_INT < Build.VERSION_CODES.P || getProcessName() == packageName
 
     override fun newImageLoader(context: PlatformContext): ImageLoader {
         val appEnvironment = if (BuildConfig.DEBUG) {
