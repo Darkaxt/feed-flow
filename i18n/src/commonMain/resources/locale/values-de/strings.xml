@@ -11,7 +11,7 @@
     <string name="no_feeds_found_message">Keine Feeds gefunden. Bitte einen neuen hinzufügen!</string>
     <string name="no_feeds_add_one_message">Keine Feeds gefunden, bitte füge einen hinzu</string>
     <string name="refresh_feeds">Feeds aktualisieren</string>
-    <string name="done_button">OK</string>
+    <string name="ok_button">OK</string>
     <string name="issue_content_template">Bitte beschreibe den Fehler, die benutzte Plattform, die Version der App und gib einen Link zu dem RSS-Feed an, der den Fehler verursacht. Wenn möglich, hänge bitte einen Screenshot und die OPML-Datei an</string>
     <string name="about_button">Über</string>
     <string name="report_issue_button">Fehler melden</string>
@@ -29,7 +29,6 @@
     <string name="open_source_licenses">Open-Source-Lizenzen</string>
     <string name="browser_selection_button">Browser</string>
     <string name="drawer_title_feed_sources">Feeds</string>
-    <string name="issue_report_title">Fehler mit FeedFlow melden</string>
     <string name="export_dialog_title">OPML-Datei speichern</string>
     <string name="no_category_selected_header">Nicht kategorisiert</string>
     <string name="empty_feed_message">Hier gibt es nichts mehr zu lesen!</string>
@@ -71,7 +70,6 @@
     <string name="settings_app_title">Allgemeines</string>
     <string name="menu_open_comments">Kommentare öffnen</string>
     <string name="reader_mode_font_size">Textgröße</string>
-    <string name="search_hint_subtitle">die Ergebnisse werden automatisch angezeigt</string>
     <string name="settings_title_feed">Feed</string>
     <string name="settings_accounts">Konten</string>
     <string name="settings_help_title">Hilfe</string>
@@ -88,7 +86,6 @@
     <string name="settings_hide_duplicated_title_from_desc">Titel aus der Artikelbeschreibung ausblenden</string>
     <string name="loading_feed_message">Feeds werden geladen %s</string>
     <string name="no_feed_modal_message">Du kannst manuell Feeds hinzufügen, deine Abonnements aus einem anderen RSS-Reader importieren, oder ein Konto verknüpfen, um die Daten von einem anderen Gerät zu synchronisieren (diese Funktionalität ist noch in der Betaphase).</string>
-    <string name="search_hint_title">Fang an zu schreiben…</string>
     <string name="accounts_description">Verknüpfe ein Konto, um Feeds, Kategorien und gelesene und gespeicherte Artikel zwischen deinen Geräten zu synchronisieren.\n\nDiese Funktionalität befindet sich noch in der Betaphase, es können Fehler auftreten (z.B. werden gelesene Artikel unter Umständen nicht vollständig synchronisiert). Weitere Anbieter werden in Zukunft unterstützt werden.\n\nEs wird nur die Anmeldung mit jeweils einem Konto unterstützt.</string>
     <string name="dropbox_sync_common_description">Verknüpfe dein Dropbox-Konto, um deine Feeds, Kategorien, gelesene und gespeicherte Artikel zwischen deinen Android-, iOS-, iPadOS- und Desktop-Geräten zu synchronisieren. Die Daten werden in einem App-spezifischen Ordner gespeichert; FeedFlow hat keinen Zugriff auf deine Dateien</string>
     <string name="dropbox_sync_mobile_description">Beim Drücken von \"Verknüpfen\" wirst du auf die Dropbox-App oder -Website weitergeleitet. Nachdem du dein Konto verknüpft hast, kannst du wieder zu FeedFlow zurückkehren</string>
@@ -135,9 +132,7 @@
     <string name="link_opening_preference_default">Gleich wie die App-Einstellungen</string>
     <string name="link_opening_preference_internal_browser">In-App Browser</string>
     <string name="link_opening_preference_preferred_browser">Bevorzugter Browser</string>
-    <string name="delete_category_confirmation_title">Kategorie löschen?</string>
     <string name="delete_category_confirmation_message">Möchtest du diese Kategorie wirklich löschen? Die Feeds in dieser Kategorie werden zu \"Ohne Kategorie\" verschoben.</string>
-    <string name="delete_category_close_button">Schließen</string>
     <string name="settings_auto_delete">Alte Artikel automatisch löschen</string>
     <string name="settings_auto_delete_period_disabled">Deaktiviert</string>
     <string name="settings_auto_delete_period_one_week">Eine Woche alt</string>
@@ -203,7 +198,6 @@
     <string name="icloud_connection_error">Leider können wir uns nicht mit der iCloud verbinden. Bitte prüfe, ob du angemeldet bist, ob das iCloud-Laufwerk aktiviert ist und ob Speicherplatz zur Verfügung steht - Fehlercode: %s.</string>
     <string name="open_feed_settings">Feed-Einstellungen</string>
     <string name="reader_mode_browser_button_content_description">Im Browser öffnen</string>
-    <string name="delete_feed_confirmation_title">Feed löschen?</string>
     <string name="delete_feed_confirmation_message">Möchtest du diesen Feed wirklich löschen? Das kann nicht mehr rückgängig gemacht werden.</string>
     <string name="delete_feed_button">Feed löschen</string>
     <string name="feed_fetch_failed_tooltip">Feed-Aktualisierung fehlgeschlagen. Bitte überprüfe, ob die Webseite funktioniert</string>
@@ -297,7 +291,6 @@
     <string name="reset_button">Zurücksetzen</string>
     <string name="settings_reading_behavior">Leseverhalten</string>
     <string name="settings_sync_and_storage">Synchronisation &amp; Speicher</string>
-    <string name="settings_about_and_support">Über &amp; Support</string>
     <string name="import_export_opml_section_title">Abonnements (OPML)</string>
     <string name="bazqux_account_connected">Dein BazQux-Konto wurde erfolgreich verbunden</string>
     <string name="no_bazqux_sync_yet">Daten sind noch nicht synchronisiert</string>
@@ -345,7 +338,6 @@
     <string name="date_format_iso">Jahr-Monat-Tag</string>
     <string name="next">Nächster</string>
     <string name="delete_all_feeds_in_category">Alle Feeds löschen</string>
-    <string name="delete_all_feeds_confirmation_title">Alle Feeds in dieser Kategorie löschen?</string>
     <string name="settings_sync_period">Hintergrundaktualisierung</string>
     <string name="delete_category">Kategorie löschen</string>
     <string name="widget_text_color_light">Hell</string>
@@ -500,7 +492,6 @@
     <string name="desktop_account_updating">Konto wird upgedated…</string>
     <string name="desktop_dropbox_restart_authorization">Erneut beginnen</string>
     <string name="desktop_dropbox_code_required">Den Autorisationscode von Dropbox eingeben.</string>
-    <string name="desktop_feed_selection_count">%d gewählt</string>
     <string name="desktop_clear_feed_selection">Auswahl aufheben</string>
     <string name="desktop_expand_all_feeds">Alles erweitern</string>
     <string name="desktop_collapse_all_feeds">Alles reduzieren</string>
@@ -512,7 +503,6 @@
     <string name="menu_window">Fenster</string>
     <string name="menu_minimize">Minimieren</string>
     <string name="menu_zoom">Zoom</string>
-    <string name="menu_toggle_sidebar">Sidebar umschalten</string>
     <string name="desktop_new_category_menu">Neue Kategorie…</string>
     <string name="desktop_settings_preview_title">Voransicht</string>
     <string name="feed_suggestions_empty_catalog">Keine Feedvorschläge verfügbar.</string>
@@ -650,4 +640,25 @@
     <string name="settings_read_articles_right_away_disabled">Nicht verfügbar, wenn \'Beim Scrollen als gelesen markieren\' aktiv ist; somit bleiben Artikel beim Scrollen an ihrem Platz.</string>
     <string name="settings_read_articles_right_away_disabled_note">\'Sofort verbergen\' ist nicht verfügbar, wenn \'Beim Scrollen als gelesen markieren\' aktiv ist; somit bleiben Artikel beim Scrollen an ihrem Platz.</string>
     <string name="settings_notification_mode_article_desc">Zeigt eine Benachrichtigung für jeden neuen Artikel, mit Titel und Bild, sofern verfügbar.</string>
+    <string name="no_feeds_yet_title">Noch keine Feeds</string>
+    <string name="sync_with_account_button">Mit einem Konto synchronisieren</string>
+    <string name="feed_suggestions_link">Feed-Vorschläge</string>
+    <string name="import_from_opml_button">Aus OPML importieren</string>
+    <string name="remove_blocked_word">%s entfernen</string>
+    <string name="remove_blocked_word_confirmation_title">Blockiertes Wort entfernen?</string>
+    <string name="remove_blocked_word_confirmation_message">Artikel mit Inhalt \"%s\" werden wieder angezeigt.</string>
+    <string name="remove_blocked_word_button">Entfernen</string>
+    <string name="delete_named_title">%s löschen?</string>
+    <string name="delete_all_feeds_in_named_category_title">Alle Feeds in %s löschen?</string>
+    <string name="move_feed_named_title">Verschiebe %s nach</string>
+    <string name="move_feeds_count_title">Verschiebe %d Feeds nach</string>
+    <string name="move_button">Verschieben</string>
+    <string name="clear_button">Bereinigen</string>
+    <string name="turn_on_button">Einschalten</string>
+    <string name="remove_button">Entfernen</string>
+    <string name="add_button">Hinzufügen</string>
+    <string name="settings_about_and_help">Über &amp; Hilfe</string>
+    <string name="report_issue_email_copied">Keine E-Mail-App gefunden. Die Supportadresse wurde kopiert.</string>
+    <string name="help_menu_about_app">Über FeedFlow</string>
+    <string name="dropbox_auth_retry">Dropbox akzeptiert keinen Zugang mehr für FeedFlow. Um weiterhin zu synchronisieren gehen Sie zu \'Konten\', trennen sie Dropbox und verbinden sie es erneut.</string>
 </resources>

@@ -26,9 +26,13 @@ internal class DesktopDialogWindowNavigator {
         private set
     var settingsActivationRequest by mutableIntStateOf(0)
         private set
+    var feedSuggestionsActivationRequest by mutableIntStateOf(0)
+        private set
     var addFeedInitialUrl by mutableStateOf<String?>(null)
         private set
     var addFeedRequestRevision by mutableIntStateOf(0)
+        private set
+    var isFeedImportRequested by mutableStateOf(false)
         private set
 
     fun openSettings(category: DesktopSettingsCategory? = null, section: DesktopSettingsSection? = null) {
@@ -38,10 +42,24 @@ internal class DesktopDialogWindowNavigator {
         open(DesktopDialogWindowDestination.Settings)
     }
 
+    fun openFeedSuggestions() {
+        feedSuggestionsActivationRequest++
+        open(DesktopDialogWindowDestination.FeedSuggestions)
+    }
+
     fun openAddFeed(initialUrl: String?) {
         addFeedInitialUrl = initialUrl
         addFeedRequestRevision++
         open(DesktopDialogWindowDestination.AddFeed)
+    }
+
+    fun openFeedImport() {
+        isFeedImportRequested = true
+        openSettings(DesktopSettingsCategory.FEEDS, DesktopSettingsSection.IMPORT_EXPORT)
+    }
+
+    fun consumeFeedImportRequest() {
+        isFeedImportRequested = false
     }
 
     fun selectSettingsCategory(category: DesktopSettingsCategory) {

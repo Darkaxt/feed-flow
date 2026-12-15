@@ -40,11 +40,10 @@
     <string name="open_website_button">Otvoriť webovú stránku</string>
     <string name="database_error">Počas načítavania feedov sa vyskytla chyba. Skús to znova alebo reštartuj aplikáciu - error code: %s :(</string>
     <string name="invalid_rss_url">Zadaný odkaz nie je platným RSS feedom</string>
-    <string name="done_button">OK</string>
+    <string name="ok_button">OK</string>
     <string name="import_export_opml_title">Import a export</string>
     <string name="retry_button">Skúsiť znova</string>
     <string name="wrong_link_report_title">Nasledujúce feedy neboli pridané, pretože nie sú platné</string>
-    <string name="issue_report_title">Nahlásiť problém s FeedFlow</string>
     <string name="issue_content_title">Problém s FeedFlow</string>
     <string name="issue_content_template">Popíš problém a poskytni odkaz na RSS feed, ktorý spôsobuje problémy. Ak môžeš, prilož snímku obrazovky a OPML súbor</string>
     <string name="missing_title_and_link">Pri získavaní názvu feedu sa vyskytla chyba</string>
@@ -74,8 +73,6 @@
     <string name="bookmarked_articles_empty_screen_message">Nie je tu nič, je čas si niečo pridať do záložiek!</string>
     <string name="rename_feed_source_name_button">Premenovať</string>
     <string name="in_app_browser">Prehliadač v aplikácii</string>
-    <string name="search_hint_title">Začni písať…</string>
-    <string name="search_hint_subtitle">výsledky sa zobrazia automaticky</string>
     <string name="search_no_data">Žiadne zhody pre %s.</string>
     <string name="search_placeholder">Vyhľadať…</string>
     <string name="link_copied_success">Odkaz úspešne skopírovaný!</string>

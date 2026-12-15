@@ -33,6 +33,7 @@ import com.prof18.feedflow.desktop.ui.LocalFeedFlowStrings
 import com.prof18.feedflow.desktop.ui.components.DesktopChoiceList
 import com.prof18.feedflow.desktop.ui.components.DesktopDesignTokens
 import com.prof18.feedflow.desktop.ui.components.Dialog
+import com.prof18.feedflow.desktop.ui.components.DialogActionButtons
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toPersistentList
 import org.jetbrains.jewel.foundation.theme.JewelTheme
@@ -63,21 +64,29 @@ internal fun DesktopFeedMoveDialog(
     }
 
     val selectedCategory = categories.firstOrNull { it.id == selectedId }
-    val sourcesToMove = feedSources.filter { it.category?.id != selectedCategory?.id }
+    val sourcesToMove = if (selectedId == null) {
+        emptyList()
+    } else {
+        feedSources.filter { it.category?.id != selectedCategory?.id }
+    }
+    val title = feedSources.singleOrNull()?.let { strings.moveFeedNamedTitle(it.title) }
+        ?: strings.moveFeedsCountTitle(feedSources.size)
     val choices = (
         listOf(DesktopDrawerUncategorizedSectionKey to strings.noCategory) +
             categories.map { it.id to it.title }
         ).toPersistentList()
 
     Dialog(
-        title = strings.changeCategory,
+        title = title,
         onCloseRequest = onDismiss,
         size = MoveDialogSize,
         resizable = false,
     ) {
         val destinationFocus = remember { FocusRequester() }
         val actionHeight = with(LocalDensity.current) { JewelTheme.defaultTextStyle.lineHeight.toDp() } + 16.dp
-        LaunchedEffect(Unit) { destinationFocus.requestFocus() }
+        // Focusing the list selects its first row, so a mixed selection opens unfocused rather than on Uncategorized.
+        val opensOnDestination = remember { selectedId != null }
+        LaunchedEffect(Unit) { if (opensOnDestination) destinationFocus.requestFocus() }
         Column(
             Modifier.fillMaxSize().padding(DesktopDesignTokens.spacePanel),
             verticalArrangement = Arrangement.spacedBy(DesktopDesignTokens.spaceSection),
@@ -86,9 +95,8 @@ internal fun DesktopFeedMoveDialog(
                 modifier = Modifier.weight(1f).fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(DesktopDesignTokens.spaceMedium),
             ) {
-                Text(strings.desktopFeedSelectionCount(feedSources.size))
                 DesktopChoiceList(
-                    title = strings.changeCategory,
+                    title = title,
                     choices = choices,
                     selected = selectedId,
                     onSelected = { id ->
@@ -107,14 +115,20 @@ internal fun DesktopFeedMoveDialog(
                 horizontalArrangement = Arrangement.spacedBy(DesktopDesignTokens.spaceMedium, Alignment.End),
                 verticalArrangement = Arrangement.spacedBy(DesktopDesignTokens.spaceMedium),
             ) {
-                OutlinedButton(onClick = onDismiss, modifier = Modifier.heightIn(min = actionHeight)) {
-                    Text(strings.cancelButton)
-                }
-                DefaultButton(
-                    onClick = { onMove(sourcesToMove, selectedCategory) },
-                    enabled = sourcesToMove.isNotEmpty(),
-                    modifier = Modifier.heightIn(min = actionHeight),
-                ) { Text(strings.confirmButton) }
+                DialogActionButtons(
+                    cancel = {
+                        OutlinedButton(onClick = onDismiss, modifier = Modifier.heightIn(min = actionHeight)) {
+                            Text(strings.cancelButton)
+                        }
+                    },
+                    primary = {
+                        DefaultButton(
+                            onClick = { onMove(sourcesToMove, selectedCategory) },
+                            enabled = sourcesToMove.isNotEmpty(),
+                            modifier = Modifier.heightIn(min = actionHeight),
+                        ) { Text(strings.moveButton) }
+                    },
+                )
             }
         }
     }
@@ -134,13 +148,18 @@ internal fun DesktopFeedMoveDialog(
     )
 }
 
-/** The dialog opens on the category the selection already sits in, so confirming without a change moves nothing. */
+/**
+ * The dialog opens on the category the whole selection already sits in, so confirming without a change moves
+ * nothing. Feeds spread over different categories open with nothing picked, so Move waits for a choice.
+ */
 private fun currentDestination(
     feedSources: List<FeedSource>,
     categories: List<FeedSourceCategory>,
-): String {
-    val shared = feedSources.map { it.category?.id }.distinct().singleOrNull()
-    return shared?.takeIf { id -> categories.any { it.id == id } } ?: DesktopDrawerUncategorizedSectionKey
+): String? {
+    val shared = feedSources.map { it.category?.id }.distinct()
+    if (shared.size != 1) return null
+    val id = shared.single() ?: return DesktopDrawerUncategorizedSectionKey
+    return id.takeIf { categoryId -> categories.any { it.id == categoryId } } ?: DesktopDrawerUncategorizedSectionKey
 }
 
 private val MoveDialogSize = DpSize(width = 400.dp, height = 420.dp)

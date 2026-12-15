@@ -29,7 +29,6 @@
     <string name="database_error">משהו השתבש במהלך אחזור העדכונים. אנא נסה שוב או הפעל את האפליקציה מחדש - error code: %s :(</string>
     <string name="invalid_rss_url">הקישור שסיפקת אינו עדכון RSS חוקי</string>
     <string name="retry_button">נסה שוב</string>
-    <string name="issue_report_title">דווח על בעיה עם FeedFlow</string>
     <string name="issue_content_title">בעיה עם FeedFlow</string>
     <string name="feed_url_placeholder">https://myfavouriteblog.com/feed</string>
     <string name="no_feeds_found_message">לא נמצאו עדכונים. אנא הוסף עדכון חדש!</string>
@@ -41,7 +40,7 @@
     <string name="open_source_nav_bar">רישיונות קוד פתוח</string>
     <string name="report_issue_button">דווח על בעיה</string>
     <string name="import_export_opml_title">ייבוא וייצוא</string>
-    <string name="done_button">בסדר</string>
+    <string name="ok_button">בסדר</string>
     <string name="wrong_link_report_title">העדכונים הבאים לא נוספו כי הם לא חוקיים</string>
     <string name="dropbox_sync_desktop_description">על ידי לחיצה על כפתור החיבור תופנה לאתר דרופבוקס. לאחר חיבור החשבון, העתק את קוד ההרשאה והזן אותו כאן באפליקציה</string>
     <string name="feed_name">שם העדכון</string>
@@ -83,10 +82,8 @@
     <string name="settings_app_title">אפליקציה</string>
     <string name="drawer_title_timeline">ציר זמן</string>
     <string name="backup_button">גיבוי</string>
-    <string name="search_hint_title">התחל להקליד…</string>
     <string name="icloud_sync_success">חשבון iCloud שלך חובר בהצלחה</string>
     <string name="read_articles_empty_screen_message">אין כאן כלום, הגיע הזמן להתחיל לקרוא!</string>
-    <string name="search_hint_subtitle">התוצאות יופיעו אוטומטית</string>
     <string name="about_app_version">גרסת אפליקציה: %s</string>
     <string name="menu_add_to_bookmark">הוסף לסימניות</string>
     <string name="menu_mark_as_read">סמן כנקרא</string>

@@ -16,6 +16,7 @@ import com.prof18.feedflow.feedsync.database.data.SyncedDatabaseHelper.Companion
 import com.prof18.feedflow.feedsync.database.data.prepareSyncDatabaseFile
 import com.prof18.feedflow.feedsync.dropbox.DropboxDataSource
 import com.prof18.feedflow.feedsync.dropbox.DropboxDownloadParam
+import com.prof18.feedflow.feedsync.dropbox.DropboxNeedsReAuthException
 import com.prof18.feedflow.feedsync.dropbox.DropboxSettings
 import com.prof18.feedflow.feedsync.dropbox.DropboxStringCredentials
 import com.prof18.feedflow.feedsync.dropbox.DropboxUploadConflictException
@@ -118,6 +119,7 @@ internal class FeedSyncJvmWorker(
                             accountSpecificUpload(databaseFile, uploadAccount)
                         }
                     } else {
+                        deleteStaleUploadSnapshots(syncDirectory)
                         snapshot = File.createTempFile("cloud-upload-", ".db", syncDirectory)
                         feedSyncer.withClosedDatabase {
                             databaseFile.copyTo(requireNotNull(snapshot), overwrite = true)
@@ -135,6 +137,9 @@ internal class FeedSyncJvmWorker(
             } catch (e: GoogleDriveNeedsReAuthException) {
                 logger.d("Google Drive needs re-authorization", e)
                 feedSyncMessageQueue.emitResult(SyncResult.GoogleDriveNeedReAuth())
+            } catch (e: DropboxNeedsReAuthException) {
+                logger.d("Dropbox needs re-authorization", e)
+                feedSyncMessageQueue.emitResult(SyncResult.DropboxNeedReAuth())
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -239,6 +244,9 @@ internal class FeedSyncJvmWorker(
         } catch (e: GoogleDriveNeedsReAuthException) {
             logger.d("Google Drive needs re-authorization", e)
             SyncResult.GoogleDriveNeedReAuth()
+        } catch (e: DropboxNeedsReAuthException) {
+            logger.d("Dropbox needs re-authorization", e)
+            SyncResult.DropboxNeedReAuth()
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -428,4 +436,11 @@ internal class FeedSyncJvmWorker(
 
     private suspend fun emitSuccessMessage() =
         feedSyncMessageQueue.emitResult(SyncResult.Success)
+}
+
+// Quit now can end the app while an upload snapshot exists. Uploads run under the sync lock in a single app
+// instance, so no other upload is using a leftover snapshot when a new one starts.
+internal fun deleteStaleUploadSnapshots(syncDirectory: File) {
+    syncDirectory.listFiles { file -> file.name.startsWith("cloud-upload-") && file.name.endsWith(".db") }
+        ?.forEach { it.delete() }
 }

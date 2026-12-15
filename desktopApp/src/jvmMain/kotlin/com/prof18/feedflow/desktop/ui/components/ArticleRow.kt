@@ -1,7 +1,6 @@
 package com.prof18.feedflow.desktop.ui.components
 
 import androidx.compose.foundation.ContextMenuArea
-import androidx.compose.foundation.ContextMenuItem
 import androidx.compose.foundation.ContextMenuState
 import androidx.compose.foundation.LocalContextMenuRepresentation
 import androidx.compose.foundation.background
@@ -51,9 +50,6 @@ import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.input.pointer.PointerEventPass
-import androidx.compose.ui.input.pointer.PointerEventType
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -71,7 +67,6 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import coil3.compose.LocalPlatformContext
 import coil3.request.ImageRequest
-import com.prof18.feedflow.core.model.ArticleOpenMode
 import com.prof18.feedflow.core.model.FeedFilter
 import com.prof18.feedflow.core.model.FeedFontSizes
 import com.prof18.feedflow.core.model.FeedItem
@@ -277,14 +272,6 @@ internal fun articleCardContainerColor(): Color =
 private fun Modifier.articleSelection(isSelected: Boolean, shape: RoundedCornerShape): Modifier =
     if (isSelected) background(JewelTheme.globalColors.outlines.focused.copy(alpha = 0.12f), shape) else this
 
-private fun Modifier.onPointerPress(onPress: () -> Unit): Modifier = pointerInput(Unit) {
-    awaitPointerEventScope {
-        while (true) {
-            if (awaitPointerEvent(PointerEventPass.Initial).type == PointerEventType.Press) onPress()
-        }
-    }
-}
-
 private fun Modifier.articleContextMenuKeys(state: ContextMenuState, menuAnchor: Float): Modifier =
     onPreviewKeyEvent { event ->
         if (
@@ -352,6 +339,7 @@ private fun MarkAllConfirmation(
         } else {
             strings.markAllBelowAsReadConfirmationMessage
         },
+        confirmLabel = strings.menuMarkAsRead,
         onDismiss = onDismiss,
         onConfirm = onConfirm,
     )
@@ -593,89 +581,6 @@ private fun ArticleDate(feedItem: FeedItem, feedFontSize: FeedFontSizes, readAlp
         )
     }
 }
-
-private fun buildArticleContextMenu(
-    feedItem: FeedItem,
-    strings: com.prof18.feedflow.i18n.FeedFlowStrings,
-    shareMenuLabel: String,
-    shareCommentsMenuLabel: String,
-    onOpenInBrowser: (FeedItemUrlInfo) -> Unit,
-    onBookmarkClick: (FeedItemId, Boolean) -> Unit,
-    onReadStatusClick: (FeedItemId, Boolean) -> Unit,
-    onCommentClick: (FeedItemUrlInfo) -> Unit,
-    onOpenFeedSettings: (FeedSource) -> Unit,
-    onOpenFeedWebsite: (String) -> Unit,
-    onShareClick: (FeedItemUrlTitle) -> Unit,
-    onMarkAllAboveAsRead: (String) -> Unit,
-    onMarkAllBelowAsRead: (String) -> Unit,
-): List<ContextMenuItem> {
-    return buildList {
-        add(ContextMenuItem(strings.openFeedSettings) { onOpenFeedSettings(feedItem.feedSource) })
-        feedItem.feedSource.websiteUrlFallback()?.let { websiteUrl ->
-            add(ContextMenuItem(strings.openFeedWebsiteButton) { onOpenFeedWebsite(websiteUrl) })
-        }
-        add(ContextMenuItem(strings.menuMarkAllAboveAsRead) { onMarkAllAboveAsRead(feedItem.id) })
-        add(ContextMenuItem(strings.menuMarkAllBelowAsRead) { onMarkAllBelowAsRead(feedItem.id) })
-        feedItem.url.takeIf(String::isNotBlank)?.let { url ->
-            add(ContextMenuItem(shareMenuLabel) { onShareClick(FeedItemUrlTitle(url = url, title = feedItem.title)) })
-            add(
-                ContextMenuItem(strings.settingsSwipeActionOpenInBrowser) {
-                    onOpenInBrowser(
-                        feedItem.toArticleUrlInfo().copy(
-                            openOnlyOnBrowser = true,
-                            articleOpenMode = ArticleOpenMode.PREFERRED_BROWSER,
-                        ),
-                    )
-                    if (!feedItem.isRead) onReadStatusClick(FeedItemId(feedItem.id), true)
-                },
-            )
-        }
-        feedItem.commentsUrl?.let { commentsUrl ->
-            add(
-                ContextMenuItem(shareCommentsMenuLabel) {
-                    onShareClick(FeedItemUrlTitle(url = commentsUrl, title = feedItem.title))
-                },
-            )
-            add(
-                ContextMenuItem(strings.menuOpenComments) {
-                    onCommentClick(
-                        FeedItemUrlInfo(
-                            id = feedItem.id,
-                            url = commentsUrl,
-                            title = feedItem.title,
-                            openOnlyOnBrowser = true,
-                            isBookmarked = feedItem.isBookmarked,
-                            articleOpenMode = ArticleOpenMode.PREFERRED_BROWSER,
-                            commentsUrl = feedItem.commentsUrl,
-                        ),
-                    )
-                },
-            )
-        }
-        add(
-            ContextMenuItem(
-                if (feedItem.isBookmarked) strings.menuRemoveFromBookmark else strings.menuAddToBookmark,
-            ) { onBookmarkClick(FeedItemId(feedItem.id), !feedItem.isBookmarked) },
-        )
-        add(
-            ContextMenuItem(
-                if (feedItem.isRead) strings.menuMarkAsUnread else strings.menuMarkAsRead,
-            ) { onReadStatusClick(FeedItemId(feedItem.id), !feedItem.isRead) },
-        )
-    }
-}
-
-private fun FeedItem.toArticleUrlInfo() =
-    FeedItemUrlInfo(
-        id = id,
-        url = url,
-        title = title,
-        isBookmarked = isBookmarked,
-        articleOpenMode = feedSource.articleOpenMode,
-        commentsUrl = commentsUrl,
-        imageUrl = imageUrl,
-        feedSourceTitle = feedSource.title,
-    )
 
 // Dimming only helps where read and unread articles mix. The Read view holds read articles only, so dimming every
 // row there would add no information and just lower readability; Bookmarks keeps saved articles at full contrast.

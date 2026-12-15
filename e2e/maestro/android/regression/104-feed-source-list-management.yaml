@@ -41,6 +41,8 @@ appId: com.prof18.feedflow.debug
     id: feed_source_list_row_e2e_feed_android_weekly
 - longPressOn:
     id: feed_source_list_row_e2e_feed_android_weekly
+- assertVisible: "Change category"
+- assertVisible: "^Pin$"
 - tapOn:
     text: "Rename"
 - tapOn:
@@ -54,10 +56,17 @@ appId: com.prof18.feedflow.debug
     text: "E2E Renamed Source.*"
 - longPressOn:
     id: feed_source_list_row_e2e_feed_android_weekly
+- tapOn: "Change category"
+- assertVisible: "Categories"
+- back
+- assertNotVisible: "Categories"
+- longPressOn:
+    id: feed_source_list_row_e2e_feed_android_weekly
 - tapOn:
     text: "Delete"
+- assertVisible: "Delete .*\\?"
 - tapOn:
-    text: "Delete feed"
+    text: "Delete"
 - assertNotVisible:
     text: "E2E Renamed Source.*"
 - scrollUntilVisible:

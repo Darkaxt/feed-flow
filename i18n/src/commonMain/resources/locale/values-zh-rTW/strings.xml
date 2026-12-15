@@ -38,10 +38,9 @@
     <string name="invalid_rss_url">你所提供的網址並非有效的消息來源</string>
     <string name="import_export_opml_title">匯入與匯出</string>
     <string name="retry_button">重試</string>
-    <string name="done_button">確定</string>
+    <string name="ok_button">確定</string>
     <string name="wrong_link_report_title">下列消息來源無效，因此無法新增</string>
     <string name="feed_add_in_progress_message">正在匯入消息來源…</string>
-    <string name="issue_report_title">回報 FeedFlow 的問題</string>
     <string name="issue_content_title">有關 FeedFlow 的問題</string>
     <string name="issue_content_template">請描述問題，註明您使用的平台、應用程式版本，並提供導致問題的RSS訂閱源連結。如果可以，請附上螢幕截圖和OPML檔案</string>
     <string name="missing_title_and_link">取得消息來源標題時發生錯誤</string>
@@ -85,8 +84,6 @@
     <string name="settings_prefetch_article_content_warning">啟用後，同步時間和數據用量均會增加，因為更新消息來源時得一併下載文章內文。若文章數量較多，亦可能降低效能。建議僅在需要離線存取文章時才啟用此功能。</string>
     <string name="search_no_data">找不到與「%s」有關的文章。</string>
     <string name="search_placeholder">搜尋…</string>
-    <string name="search_hint_title">開始輸入…</string>
-    <string name="search_hint_subtitle">結果將自動顯示</string>
     <string name="link_copied_success">連結複製成功！</string>
     <string name="settings_title_feed">消息來源</string>
     <string name="settings_accounts">帳戶</string>
@@ -146,9 +143,7 @@
     <string name="link_opening_preference_default">沿用應用程式設定</string>
     <string name="link_opening_preference_internal_browser">內建瀏覽器</string>
     <string name="link_opening_preference_preferred_browser">偏好的瀏覽器</string>
-    <string name="delete_category_confirmation_title">刪除分類？</string>
     <string name="delete_category_confirmation_message">是否確定要刪除此分類？此分類中的訂閱源將移至未分類。</string>
-    <string name="delete_category_close_button">關閉</string>
     <string name="settings_auto_delete">自動刪除舊文</string>
     <string name="settings_auto_delete_period_disabled">已停用</string>
     <string name="settings_auto_delete_period_one_day">1 天前</string>
@@ -215,7 +210,6 @@
     <string name="settings_theme_light">淺色</string>
     <string name="settings_theme_dark">深色</string>
     <string name="icloud_connection_error">抱歉，我們無法連接到iCloud。請檢查您是否已登入、iCloud雲端碟是否已開啟以及是否有可用空間。錯誤代碼：%s。</string>
-    <string name="delete_feed_confirmation_title">刪除訂閱源？</string>
     <string name="delete_feed_confirmation_message">是否確定要刪除此訂閱源？此操作無法復原。</string>
     <string name="delete_feed_button">刪除訂閱源</string>
     <string name="feed_fetch_failed_tooltip">訂閱源更新失敗。請檢查網站是否正常運行</string>
@@ -258,7 +252,6 @@
     <string name="widget_background_color_preview">預覽</string>
     <string name="widget_background_color_title">背景顏色</string>
     <string name="widget_font_size_title">字型大小</string>
-    <string name="settings_about_and_support">關於與支援</string>
     <string name="import_export_articles_description">透過 CSV 檔案匯出或匯入文章存檔。\n匯入文章時，各篇文章所屬的消息來源及其分類需先設置就緒。</string>
     <string name="import_articles_button">從 CSV 檔案匯入文章存檔</string>
     <string name="export_articles_button">將文章存檔匯出為 CSV 檔案</string>
@@ -386,7 +379,6 @@
     <string name="collapse_category_button_content_description">收折 %s</string>
     <string name="next">下一篇</string>
     <string name="delete_all_feeds_in_category">刪除所有 feed</string>
-    <string name="delete_all_feeds_confirmation_title">要將整個類別內的 feed 全數刪除嗎？</string>
     <string name="delete_all_feeds_confirmation_message">是否確定要刪除此類別中的所有 feed 嗎？此操作無法復原。</string>
     <string name="settings_appearance">外觀</string>
     <string name="reader_mode_no_content_title">無可用內容</string>

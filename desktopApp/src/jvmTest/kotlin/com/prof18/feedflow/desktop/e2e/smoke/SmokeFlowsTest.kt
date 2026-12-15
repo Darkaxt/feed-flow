@@ -47,22 +47,16 @@ class SmokeFlowsTest {
     @get:Rule
     val e2e = DesktopE2eRule()
 
-    /**
-     * empty-state message: desktop home/DesktopHomeScreenContent.kt:400 (emptyFeedMessage)
-     *
-     * The NoFeedsDialog does not open on its own: its only trigger, onEmptyStateClick, is passed down
-     * to DesktopHomeScreenContent but never called, so the flow asserts the empty message only.
-     */
+    // empty-state message: desktop home/DesktopHomeScreenContent.kt (emptyFeedMessage)
     @Test
     fun `SM-001 first launch empty`() {
         val flow = e2e.start(Seed.Empty)
 
         flow.awaitText(flow.strings.emptyFeedMessage)
-        flow.assertAbsent(flow.strings.noFeedModalTitle)
     }
 
     // newest article first: desktop ui/components/ArticleRow.kt:174 (seeded rows, article_row_ tag)
-    // Timeline unread count: desktop ui/components/SidebarList.kt (count text in the Timeline row)
+    // Timeline unread count: desktop home/drawer/DesktopDrawer.kt (count text in the Timeline row)
     // hidden feed article absent: seeded data, rendered by ArticleRow
     @Test
     fun `SM-002 seeded timeline loads`() {
@@ -137,7 +131,7 @@ class SmokeFlowsTest {
      * Mark all as read: desktop ui/components/DesktopArticleList.kt:324 (footer button)
      *
      * The footer button marks everything read without the confirmation dialog; on desktop the
-     * confirmation (markAllReadDialogMessage, MainWindow.kt:480) belongs to the File menu entry,
+     * confirmation (markAllReadDialogMessage, MainWindow.kt:480) belongs to the Feed menu entry,
      * which Spectre cannot reach (FACT shortcuts).
      */
     @Test
@@ -154,7 +148,8 @@ class SmokeFlowsTest {
 
     // search button: desktop home toolbar (searchButtonContentDescription)
     // query field: desktop ui/components/DesktopSearchScreenContent.kt:283 (search-query)
-    // Bookmarks filter: desktop ui/components/DesktopSearchScreenContent.kt (searchFilterBookmarks)
+    // Unread and Bookmarks filters: desktop ui/components/DesktopSearchScreenContent.kt
+    // (searchFilterUnread, searchFilterBookmarks)
     @Test
     fun `SM-006 search core`() {
         val flow = e2e.start(Seed.ContentRich)
@@ -164,6 +159,13 @@ class SmokeFlowsTest {
         flow.typeIntoFocused("Pixel")
         flow.awaitText(SEED_BOOKMARKED_UNREAD_TITLE)
         flow.awaitText(ARTICLE_WITH_COMMENTS)
+
+        flow.click(
+            flow.await("Unread search filter") {
+                flow.nodes().firstOrNull { it.role == "RadioButton" && flow.strings.searchFilterUnread in it.texts }
+            },
+        )
+        flow.awaitText(SEED_BOOKMARKED_UNREAD_TITLE)
 
         flow.click(
             flow.await("Bookmarks search filter") {
@@ -310,11 +312,10 @@ class SmokeFlowsTest {
         val flow = e2e.start(Seed.Empty)
         flow.awaitText(flow.strings.emptyFeedMessage)
 
+        flow.respondToFileDialog(flow.fixtureOpml(VALID_OPML))
         flow.openAddMenuItem(flow.strings.importFeedButton)
         val settings = flow.strings.settingsTitle
         flow.awaitWindow(settings)
-        flow.respondToFileDialog(flow.fixtureOpml(VALID_OPML))
-        flow.click(flow.awaitTagIn(settings, ImportExportE2eIds.IMPORT_FEEDS))
         flow.awaitTagIn(settings, ImportExportE2eIds.FEED_IMPORT_SUCCESS)
         flow.click(flow.awaitTagIn(settings, ImportExportE2eIds.DONE))
 
@@ -348,6 +349,11 @@ class SmokeFlowsTest {
         flow.openSettings(flow.strings.feedsTitle)
         flow.clickIn(flow.strings.settingsTitle, flow.strings.settingsBlockedWords)
         flow.clickTag(BlockedWordsE2eIds.deleteButton("Pixel"))
+        val confirmation = flow.await("the remove confirmation") {
+            flow.windows().lastOrNull { it.isPopup && it.isShowing && it.title != flow.strings.settingsTitle }?.title
+        }
+        flow.clickIn(confirmation, flow.strings.removeBlockedWordButton)
+        flow.awaitWindowGone(confirmation)
         flow.awaitTagGone(BlockedWordsE2eIds.row("Pixel"))
         flow.closeWindow(flow.strings.settingsTitle)
 

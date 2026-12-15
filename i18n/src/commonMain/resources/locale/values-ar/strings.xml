@@ -38,9 +38,8 @@
     <string name="invalid_rss_url">الرابط الذي أدخلته ليس رابط خلاصة RSS صالح</string>
     <string name="import_export_opml_title">استيراد وتصدير</string>
     <string name="retry_button">إعادة المحاولة</string>
-    <string name="done_button">موافق</string>
+    <string name="ok_button">موافق</string>
     <string name="wrong_link_report_title">لم تتم إضافة الخلاصات التالية لأنها غير صالحة</string>
-    <string name="issue_report_title">الإبلاغ عن مشكلة في FeedFlow</string>
     <string name="issue_content_title">مشكلة في FeedFlow</string>
     <string name="issue_content_template">يرجى وصف المشكلة، وتحديد المنصة التي تستخدمها، وإصدار التطبيق، وتزويدنا برابط خلاصة RSS الذي يسبب المشكلة. إذا أمكن، يرجى إرفاق لقطة شاشة (Screenshot) وملف OPML</string>
     <string name="missing_title_and_link">حدث خطأ أثناء جلب عنوان الخلاصة</string>
@@ -80,8 +79,6 @@
     <string name="in_app_browser">متصفح داخل التطبيق</string>
     <string name="search_no_data">لا توجد نتائج مطابقة لـ %s.</string>
     <string name="search_placeholder">بحث…</string>
-    <string name="search_hint_title">ابدأ الكتابة…</string>
-    <string name="search_hint_subtitle">ستظهر النتائج تلقائيًا</string>
     <string name="link_copied_success">تم نسخ الرابط بنجاح!</string>
     <string name="settings_title_feed">الخلاصة</string>
     <string name="settings_accounts">الحسابات</string>

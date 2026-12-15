@@ -40,6 +40,7 @@ import com.prof18.feedflow.desktop.settings.SettingsPage
 import com.prof18.feedflow.desktop.settings.SettingsSection
 import com.prof18.feedflow.desktop.settings.settingsRowSeparator
 import com.prof18.feedflow.desktop.ui.LocalFeedFlowStrings
+import com.prof18.feedflow.desktop.ui.components.ConfirmationDialog
 import com.prof18.feedflow.desktop.ui.components.DesktopDesignTokens
 import com.prof18.feedflow.desktop.ui.components.LoadingSpinner
 import com.prof18.feedflow.desktop.ui.components.rememberLoadingPhase
@@ -75,11 +76,9 @@ internal fun BlockedWordsScreen(
             words ?: persistentListOf(),
             viewModel::onAddWord,
             viewModel::onRemoveWord,
-            onCloseRequest = {},
+            operationStates = operations,
             modifier = Modifier.weight(1f),
             draft = draft,
-            showCloseButton = false,
-            operationStates = operations,
             onRetryOperation = viewModel::retryOperation,
             isLoading = words == null,
         )
@@ -92,12 +91,10 @@ internal fun BlockedWordsContent(
     words: ImmutableList<String>,
     onAddWord: (String) -> Unit,
     onRemoveWord: (String) -> Unit,
-    onCloseRequest: () -> Unit,
+    operationStates: ImmutableMap<String, BlockedWordOperationState>,
     modifier: Modifier = Modifier,
-    operationStates: ImmutableMap<String, BlockedWordOperationState>? = null,
     onRetryOperation: (String) -> Unit = {},
     draft: BlockedWordDraft = rememberBlockedWordDraft(),
-    showCloseButton: Boolean = true,
     isLoading: Boolean = false,
 ) {
     val strings = LocalFeedFlowStrings.current
@@ -107,6 +104,7 @@ internal fun BlockedWordsContent(
     val currentOperations by rememberUpdatedState(operationStates)
     val currentWords by rememberUpdatedState(words)
     val removeWord by rememberUpdatedState(onRemoveWord)
+    var wordToRemove by remember { mutableStateOf<String?>(null) }
     val onRemove: (String) -> Unit = { word ->
         if (!currentOperations.hasPendingOperations() && word in currentWords) {
             removeWord(word)
@@ -120,7 +118,7 @@ internal fun BlockedWordsContent(
                     BlockedWordInput(onAddWord, inputFocus, operationStates, draft)
                 }
             }
-            operationStates?.values?.maxByOrNull { it.generation }?.let { operation ->
+            operationStates.values.maxByOrNull { it.generation }?.let { operation ->
                 BlockedWordOperationFeedback(
                     operation = operation,
                     hasPendingOperations = operationStates.hasPendingOperations(),
@@ -143,25 +141,27 @@ internal fun BlockedWordsContent(
                         key(word) {
                             BlockedWordRow(
                                 word = word,
-                                deleteLabel = strings.deleteFeed,
+                                deleteLabel = strings.removeBlockedWord(word),
                                 enabled = !operationStates.hasPendingOperations(),
                                 actionSize = actionHeight,
-                                onRemove = { onRemove(word) },
+                                onRemove = {
+                                    if (!currentOperations.hasPendingOperations()) wordToRemove = word
+                                },
                             )
                         }
                     }
                 }
             }
         }
-        if (showCloseButton) {
-            Row(
-                Modifier.fillMaxWidth().padding(DesktopDesignTokens.spaceSection),
-                horizontalArrangement = Arrangement.End,
-            ) {
-                DefaultButton(onClick = onCloseRequest, modifier = Modifier.heightIn(min = actionHeight)) {
-                    Text(strings.actionDone)
-                }
-            }
+        wordToRemove?.let { word ->
+            ConfirmationDialog(
+                title = strings.removeBlockedWordConfirmationTitle,
+                message = strings.removeBlockedWordConfirmationMessage(word),
+                onConfirm = { onRemove(word) },
+                onDismiss = { wordToRemove = null },
+                confirmLabel = strings.removeBlockedWordButton,
+                destructive = true,
+            )
         }
     }
 }
@@ -206,7 +206,7 @@ private fun BlockedWordRow(
 private fun BlockedWordInput(
     onAddWord: (String) -> Unit,
     focus: FocusRequester,
-    operationStates: ImmutableMap<String, BlockedWordOperationState>?,
+    operationStates: ImmutableMap<String, BlockedWordOperationState>,
     draft: BlockedWordDraft,
 ) {
     val strings = LocalFeedFlowStrings.current
@@ -222,11 +222,7 @@ private fun BlockedWordInput(
         if (!currentBusy && submitted?.isAwaiting(currentOperations) != true) {
             val rawDraft = field.text.toString()
             rawDraft.trim().takeIf(String::isNotEmpty)?.let { word ->
-                if (currentOperations == null) {
-                    field.setTextAndPlaceCursorAtEnd("")
-                } else {
-                    submitted = SubmittedBlockedWord(rawDraft, word, currentOperations?.get(word)?.generation ?: 0)
-                }
+                submitted = SubmittedBlockedWord(rawDraft, word, currentOperations[word]?.generation ?: 0)
                 addWord(word)
                 focus.requestFocus()
             }
@@ -290,12 +286,12 @@ internal fun rememberBlockedWordDraft(): BlockedWordDraft {
 
 internal data class SubmittedBlockedWord(val rawDraft: String, val word: String, val previousGeneration: Long)
 
-private fun SubmittedBlockedWord.operationFrom(operations: ImmutableMap<String, BlockedWordOperationState>?) =
-    operations?.get(word)?.takeIf {
+private fun SubmittedBlockedWord.operationFrom(operations: ImmutableMap<String, BlockedWordOperationState>) =
+    operations[word]?.takeIf {
         it.generation > previousGeneration
     }
 
-private fun SubmittedBlockedWord.isAwaiting(operations: ImmutableMap<String, BlockedWordOperationState>?): Boolean {
+private fun SubmittedBlockedWord.isAwaiting(operations: ImmutableMap<String, BlockedWordOperationState>): Boolean {
     val operation = operationFrom(operations)
     return operation == null || (operation.action == BlockedWordAction.Add && operation.status.isPending())
 }

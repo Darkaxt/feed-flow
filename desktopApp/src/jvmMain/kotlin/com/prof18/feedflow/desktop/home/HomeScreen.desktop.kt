@@ -6,6 +6,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -23,6 +24,7 @@ import com.prof18.feedflow.core.model.resolveArticleOpenMode
 import com.prof18.feedflow.desktop.BrowserManager
 import com.prof18.feedflow.desktop.di.DI
 import com.prof18.feedflow.desktop.main.LocalDesktopMenuCommands
+import com.prof18.feedflow.desktop.reaadermode.ReaderFocus
 import com.prof18.feedflow.desktop.search.SearchScreen
 import com.prof18.feedflow.desktop.ui.DesktopFeedbackDuration
 import com.prof18.feedflow.desktop.ui.DesktopFeedbackState
@@ -57,13 +59,15 @@ internal fun HomeScreen(
     homeViewModel: HomeViewModel,
     listStateStore: DesktopHomeListStateStore,
     snackbarHostState: DesktopFeedbackState,
-    onImportExportClick: () -> Unit,
+    onImportFeedsClick: () -> Unit,
     onSearchClick: () -> Unit,
     onAccountsClick: () -> Unit,
     navigateToReaderMode: (FeedItemUrlInfo) -> Unit,
     onAddFeedClick: () -> Unit,
     onEditFeedClick: (FeedSource) -> Unit,
     onFeedSuggestionsClick: () -> Unit = {},
+    listFocusArticleId: () -> String? = { null },
+    onListFocusArticleIdChange: (String?) -> Unit = {},
 ) {
     val scope = rememberCoroutineScope()
     val changeFeedCategoryViewModel = koinViewModel<ChangeFeedCategoryViewModel>()
@@ -95,8 +99,6 @@ internal fun HomeScreen(
     val timelineRevealId = articleReveal?.takeIf { it.source == ArticleListSource.TIMELINE }?.articleId
     val searchRevealId = articleReveal?.takeIf { it.source == ArticleListSource.SEARCH }?.articleId
     val onArticleRevealed: () -> Unit = { articleReveal?.let(readerModeViewModel::onArticleRevealed) }
-
-    var showNoFeedsBottomSheet by remember { mutableStateOf(false) }
 
     val browserManager = DI.koin.get<BrowserManager>()
     val strings = LocalFeedFlowStrings.current
@@ -187,8 +189,26 @@ internal fun HomeScreen(
         )
     }
 
+    // The article last opened with the list's arrow keys; the reader leaves focus in the list for it.
+    var previewedArticleId by remember { mutableStateOf<String?>(null) }
+    // Bumped on every click or Enter, so the reader takes focus even for the article already open.
+    var readerFocusRequest by remember { mutableIntStateOf(0) }
     val openReaderArticle: (FeedItemUrlInfo) -> Unit = remember(readerModeViewModel) {
-        readerModeViewModel::loadReaderContent
+        { urlInfo ->
+            previewedArticleId = null
+            readerFocusRequest++
+            readerModeViewModel.loadReaderContent(urlInfo)
+        }
+    }
+    val previewReaderArticle: (FeedItemUrlInfo) -> Boolean = remember(readerModeViewModel, browserManager) {
+        { urlInfo ->
+            val opensInReader = urlInfo.resolveArticleOpenMode(browserManager.getArticleOpenMode()).isReaderMode()
+            if (opensInReader) {
+                previewedArticleId = urlInfo.id
+                readerModeViewModel.loadReaderContent(urlInfo)
+            }
+            opensInReader
+        }
     }
     val resetReaderArticle: () -> Unit = remember(readerModeViewModel) {
         readerModeViewModel::resetState
@@ -237,6 +257,7 @@ internal fun HomeScreen(
         uriHandler,
         isMultiPaneLayoutEnabled,
         openReaderArticle,
+        previewReaderArticle,
         navigateToReaderMode,
         scope,
         snackbarHostState,
@@ -300,6 +321,7 @@ internal fun HomeScreen(
                 scope.launch { listState.scrollToItem(0) }
                 homeViewModel.onNavigateToNextFeed()
             },
+            previewArticle = previewReaderArticle.takeIf { isMultiPaneLayoutEnabled },
             refreshEnabled = commands.refreshEnabled,
             bulkActionsEnabled = commands.bulkActionsEnabled,
         )
@@ -310,7 +332,7 @@ internal fun HomeScreen(
         resetReaderArticle,
         onAddFeedClick,
         onFeedSuggestionsClick,
-        onImportExportClick,
+        onImportFeedsClick,
         onEditFeedClick,
         changeFeedCategoryViewModel,
         uriHandler,
@@ -357,7 +379,7 @@ internal fun HomeScreen(
                 homeViewModel.markAllReadForCategory(category)
             },
             onFeedSuggestionsClick = onFeedSuggestionsClick,
-            onImportFeedsClick = onImportExportClick,
+            onImportFeedsClick = onImportFeedsClick,
         )
     }
 
@@ -402,14 +424,15 @@ internal fun HomeScreen(
             feedManagementActions = feedManagementActions,
             snackbarHostState = snackbarHostState,
             shareBehavior = shareBehavior,
-            onImportExportClick = onImportExportClick,
+            onImportFeedsClick = onImportFeedsClick,
             currentReaderArticle = currentReaderArticle,
+            readerFocus = ReaderFocus(keepOutFor = previewedArticleId, request = readerFocusRequest),
             onReaderClosed = { readerModeViewModel.resetState() },
-            onEmptyStateClick = {
-                showNoFeedsBottomSheet = true
-            },
+            onAccountsClick = onAccountsClick,
             revealArticleId = timelineRevealId,
             onArticleRevealed = onArticleRevealed,
+            listFocusArticleId = listFocusArticleId(),
+            onListFocusArticleIdChange = onListFocusArticleIdChange,
         )
     } else {
         DesktopSinglePaneHomeScaffold(
@@ -423,37 +446,14 @@ internal fun HomeScreen(
             feedManagementActions = feedManagementActions,
             snackbarHostState = snackbarHostState,
             shareBehavior = shareBehavior,
-            onImportExportClick = onImportExportClick,
-            onEmptyStateClick = {
-                showNoFeedsBottomSheet = true
-            },
+            onImportFeedsClick = onImportFeedsClick,
+            onAccountsClick = onAccountsClick,
             revealArticleId = timelineRevealId,
             onArticleRevealed = onArticleRevealed,
+            listFocusArticleId = listFocusArticleId(),
+            onListFocusArticleIdChange = onListFocusArticleIdChange,
         )
     }
-
-    NoFeedsDialog(
-        showDialog = showNoFeedsBottomSheet,
-        onDismissRequest = {
-            showNoFeedsBottomSheet = false
-        },
-        onImportExportClick = {
-            showNoFeedsBottomSheet = false
-            onImportExportClick()
-        },
-        onAccountsClick = {
-            showNoFeedsBottomSheet = false
-            onAccountsClick()
-        },
-        onAddFeedClick = {
-            showNoFeedsBottomSheet = false
-            onAddFeedClick()
-        },
-        onFeedSuggestionsClick = {
-            showNoFeedsBottomSheet = false
-            onFeedSuggestionsClick()
-        },
-    )
 }
 
 private fun handleOpenUrlForDesktop(

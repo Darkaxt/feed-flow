@@ -184,20 +184,7 @@ class DesktopSecondaryJourneysTest {
         compact {
             ImportExport(FeedImportExportState.ImportSuccess(failed.toImmutableList(), persistentListOf()))
         }
-        assertReadableAction(EnFeedFlowStrings.doneButton)
-    }
-
-    @Test
-    fun `enlarged RTL idle content keeps Done visible and closes without an operation`() {
-        var closes = 0
-        var requests = 0
-        compact { ImportExport(onImport = { requests++ }, onClose = { closes++ }) }
-        assertReadableAction(EnFeedFlowStrings.actionDone)
-        rule.onNodeWithText(EnFeedFlowStrings.actionDone).performSemanticsAction(SemanticsActions.OnClick) { it() }
-        rule.runOnIdle {
-            assertEquals(1, closes)
-            assertEquals(0, requests)
-        }
+        assertReadableAction(EnFeedFlowStrings.okButton)
     }
 
     @Test
@@ -507,7 +494,6 @@ class DesktopSecondaryJourneysTest {
         onChoose: () -> Unit = {},
         onRetry: () -> Unit = {},
         onImport: () -> Unit = {},
-        onClose: () -> Unit = {},
         pickerOpen: Boolean = false,
     ) {
         ImportExportContent(
@@ -520,7 +506,6 @@ class DesktopSecondaryJourneysTest {
             onImportArticlesClick = {},
             onExportArticlesClick = {},
             isFilePickerOpen = pickerOpen,
-            onCloseClick = onClose,
         )
     }
 }

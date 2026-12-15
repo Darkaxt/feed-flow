@@ -106,8 +106,8 @@ fun Flow.openSidebarMenu(name: String) {
 /** Clicks an entry of an open popup menu in the main window. */
 fun Flow.clickMenuItem(text: String) = click(await("menu item '$text'") { menuItem(text) })
 
-/** Opens one entry of the sidebar's Add feed menu (Add feed, Feed Suggestions, Import feed from OPML). */
-fun Flow.openAddMenuItem(item: String, addButtonDescription: String = strings.addFeed) {
+/** Opens one entry of the sidebar's add menu (Add feed, Feed suggestions, Import feed from OPML). */
+fun Flow.openAddMenuItem(item: String, addButtonDescription: String = strings.desktopAddFeedsButton) {
     repeat(CLICK_ATTEMPTS) {
         click(
             await("sidebar add button") {
@@ -136,17 +136,30 @@ fun Flow.openAddFeed() {
     awaitWindow(strings.addFeed)
 }
 
-/** Opens Settings (through the sidebar's import entry, the only in-window route) on the given pane. */
+/**
+ * Opens Settings on the given pane through the sidebar's import entry, the only in-window route.
+ * The entry also starts the file picker, which is cancelled at once and leaves Settings open.
+ */
 fun Flow.openSettings(pane: String) {
+    respondToFileDialog(null)
     openAddMenuItem(strings.importFeedButton)
     awaitWindow(strings.settingsTitle)
     clickIn(strings.settingsTitle, pane)
 }
 
+/**
+ * Closes [title] with the in-window close shortcut. Keys go to the focused window, so [title] must hold focus:
+ * call this right after acting in that window, or click a node inside it first.
+ */
 fun Flow.closeWindow(title: String) {
     awaitWindow(title)
-    key(KeyEvent.VK_ESCAPE)
+    pressCloseShortcut()
     awaitWindowGone(title)
+}
+
+/** Sends Cmd+W, which every FeedFlow secondary window handles itself. */
+fun Flow.pressCloseShortcut() {
+    key(KeyEvent.VK_W, InputEvent.META_DOWN_MASK)
 }
 
 fun Flow.articleRow(id: String): String = "article_row_${id.replace(Regex("[^A-Za-z0-9_]"), "_")}"
@@ -267,8 +280,6 @@ fun Flow.choose(windowTitle: String, label: String, option: String, expectSelect
         await("'$label' to show '$option'") { Unit.takeIf { option in dropdownIn(windowTitle, label).texts } }
     }
 }
-
-fun Flow.articleImage(id: String): String = "article_image_${id.replace(Regex("[^A-Za-z0-9_]"), "_")}"
 
 /** Clicks [target] until [done] holds, for controls whose click is sometimes lost while they recompose. */
 fun Flow.clickUntil(what: String, target: () -> NodeSnapshotDto, done: () -> Boolean) {

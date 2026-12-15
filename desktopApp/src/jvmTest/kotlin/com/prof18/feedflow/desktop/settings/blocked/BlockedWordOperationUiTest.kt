@@ -8,7 +8,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.SemanticsActions
@@ -16,13 +15,12 @@ import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
-import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
@@ -167,6 +165,7 @@ class BlockedWordOperationUiTest {
             assertTrue(adds.isEmpty())
             assertTrue(removes.isEmpty())
         }
+        rule.onNodeWithText(EnFeedFlowStrings.removeBlockedWordConfirmationTitle).assertDoesNotExist()
         assertDraft("new word")
         rule.onNodeWithTag(BlockedWordsE2eIds.INPUT).assertIsEnabled()
     }
@@ -279,6 +278,10 @@ class BlockedWordOperationUiTest {
         }
         rule.onNodeWithTag(BlockedWordsE2eIds.deleteButton("fixture"))
             .performSemanticsAction(SemanticsActions.OnClick) { it() }
+        rule.waitUntilExactlyOneExists(hasText(EnFeedFlowStrings.removeBlockedWordButton), timeoutMillis = 5_000)
+        rule.onNodeWithText(EnFeedFlowStrings.removeBlockedWordButton)
+            .performSemanticsAction(SemanticsActions.OnClick) { it() }
+        rule.waitUntilDoesNotExist(hasText(EnFeedFlowStrings.removeBlockedWordButton), timeoutMillis = 5_000)
         assertDraft("fixture")
         type("another word")
         rule.onNodeWithTag(BlockedWordsE2eIds.ADD_BUTTON).assertIsEnabled()
@@ -321,17 +324,6 @@ class BlockedWordOperationUiTest {
         }
     }
 
-    @Test
-    fun `legacy synchronous callback mode still clears draft after submission`() {
-        val adds = mutableListOf<String>()
-        content(operationStates = null, onAdd = adds::add)
-        type("  fixture  ")
-        rule.onNodeWithTag(BlockedWordsE2eIds.INPUT).performKeyInput { pressKey(Key.Enter) }
-
-        rule.runOnIdle { assertEquals(listOf("fixture"), adds) }
-        assertDraft("")
-    }
-
     private fun type(value: String) {
         rule.onNodeWithTag(BlockedWordsE2eIds.INPUT).performTextReplacement(value)
     }
@@ -363,7 +355,7 @@ class BlockedWordOperationUiTest {
     @Composable
     private fun Words(
         words: ImmutableList<String> = initialWords,
-        operationStates: ImmutableMap<String, BlockedWordOperationState>? = null,
+        operationStates: ImmutableMap<String, BlockedWordOperationState> = persistentMapOf(),
         onAdd: (String) -> Unit = {},
         onRemove: (String) -> Unit = {},
         onRetry: (String) -> Unit = {},
@@ -372,7 +364,6 @@ class BlockedWordOperationUiTest {
             words = words,
             onAddWord = onAdd,
             onRemoveWord = onRemove,
-            onCloseRequest = {},
             operationStates = operationStates,
             onRetryOperation = onRetry,
         )
@@ -380,7 +371,7 @@ class BlockedWordOperationUiTest {
 
     private fun content(
         words: ImmutableList<String> = initialWords,
-        operationStates: ImmutableMap<String, BlockedWordOperationState>? = null,
+        operationStates: ImmutableMap<String, BlockedWordOperationState> = persistentMapOf(),
         onAdd: (String) -> Unit = {},
         onRemove: (String) -> Unit = {},
         onRetry: (String) -> Unit = {},

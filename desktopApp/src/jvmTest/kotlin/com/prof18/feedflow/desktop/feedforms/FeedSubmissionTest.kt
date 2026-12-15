@@ -18,6 +18,8 @@ import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -38,7 +40,6 @@ import com.prof18.feedflow.core.model.FeedSourceSettings
 import com.prof18.feedflow.desktop.testing.FeedFormE2eIds
 import com.prof18.feedflow.desktop.ui.LocalFeedFlowStrings
 import com.prof18.feedflow.desktop.ui.components.ArticleOpenModeSelector
-import com.prof18.feedflow.desktop.ui.components.ConfirmationDialog
 import com.prof18.feedflow.desktop.ui.components.FeedFlowTheme
 import com.prof18.feedflow.i18n.EnFeedFlowStrings
 import org.junit.Rule
@@ -144,25 +145,6 @@ class FeedSubmissionTest {
     }
 
     @Test
-    fun `confirmation dispatches and dismisses only once before composition removes it`() {
-        var confirmed = 0
-        var dismissed = 0
-        content {
-            ConfirmationDialog(
-                title = EnFeedFlowStrings.deleteFeedConfirmationTitle,
-                message = EnFeedFlowStrings.deleteFeedConfirmationMessage,
-                onConfirm = { confirmed++ },
-                onDismiss = { dismissed++ },
-            )
-        }
-        activateTwice(EnFeedFlowStrings.confirmButton)
-        rule.runOnIdle {
-            assertEquals(1, confirmed)
-            assertEquals(1, dismissed)
-        }
-    }
-
-    @Test
     fun `each fast failure unlocks a retry without losing the typed URL`() {
         var submitted = 0
         val revision = mutableIntStateOf(0)
@@ -235,9 +217,18 @@ class FeedSubmissionTest {
     @Test
     fun `feed delete blocks a captured second confirmation`() {
         var deleted = 0
-        content { DeleteFeedConfirmation(true, {}, { deleted++ }) }
+        content { DeleteFeedConfirmation(true, "Example", {}, { deleted++ }) }
         activateTwice(EnFeedFlowStrings.deleteFeed)
         rule.runOnIdle { assertEquals(1, deleted) }
+    }
+
+    @Test
+    fun `feed delete confirmation starts with focus on Cancel`() {
+        content { DeleteFeedConfirmation(true, "Feed", {}, {}) }
+        rule.waitUntil(timeoutMillis = 5_000L) {
+            rule.onAllNodes(hasText(EnFeedFlowStrings.cancelButton) and isFocused())
+                .fetchSemanticsNodes().isNotEmpty()
+        }
     }
 
     @Test
@@ -358,6 +349,7 @@ class FeedSubmissionTest {
         EditFeedForm(
             feedUrl = "https://example.test/feed.xml",
             feedName = name,
+            savedFeedName = name,
             showError = error.isNotEmpty(),
             showLoading = loading,
             errorMessage = error,

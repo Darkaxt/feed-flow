@@ -13,7 +13,7 @@
     <string name="clear_old_articles_button">Elimina articoli vecchi di 7 giorni</string>
     <string name="no_feeds_add_one_message">Nessun feed, per favore aggiungine uno</string>
     <string name="refresh_feeds">Ricarica feed</string>
-    <string name="done_button">OK</string>
+    <string name="ok_button">OK</string>
     <string name="issue_content_template">Descrivi il problema, specifica la piattaforma che stai usando, la versione dell\'app, e fornisci un link al feed RSS che causa i problemi. Se puoi, allega uno screenshot e il file OPML</string>
     <string name="about_button">Informazioni</string>
     <string name="report_issue_button">Segnala problema</string>
@@ -30,7 +30,6 @@
     <string name="missing_title_and_link">Si è verificato un errore durante il recupero del titolo del feed</string>
     <string name="open_source_licenses">License Open source</string>
     <string name="browser_selection_button">Web browser</string>
-    <string name="issue_report_title">Segnala un problema con FeedFlow</string>
     <string name="export_dialog_title">Salve file OPML</string>
     <string name="no_category_selected_header">Senza categoria</string>
     <string name="empty_feed_message">Niente da leggere qui!</string>
@@ -76,10 +75,8 @@
     <string name="rename_feed_source_name_button">Rinomina</string>
     <string name="in_app_browser">Browser integrato</string>
     <string name="search_no_data">Impossibile trovare \"%s\".</string>
-    <string name="search_hint_subtitle">i risultati appariranno automaticamente</string>
     <string name="link_copied_success">Link copiato!</string>
     <string name="search_placeholder">Cerca…</string>
-    <string name="search_hint_title">Inizia a scrivere…</string>
     <string name="settings_help_title">Aiuto</string>
     <string name="account_connect_button">Connetti</string>
     <string name="account_disconnect_button">Disconnetti</string>
@@ -131,7 +128,6 @@
     <string name="settings_font_scale_feed_source_example">Nome del feed</string>
     <string name="open_another_feed">Apri un altro feed</string>
     <string name="link_opening_preference_default">Uguale all\'impostazione dell\'app</string>
-    <string name="delete_category_close_button">Chiudi</string>
     <string name="settings_auto_delete_period_one_week">Di una settimana</string>
     <string name="settings_auto_delete_period_two_weeks">Di due settimane</string>
     <string name="drawer_title_pinned_feeds">Feed fissati</string>
@@ -139,7 +135,6 @@
     <string name="link_opening_preference_internal_browser">Browser interno</string>
     <string name="pin_feed_source_description">Fissa questo feed</string>
     <string name="menu_remove_from_pinned">Sblocca</string>
-    <string name="delete_category_confirmation_title">Eliminare la categoria?</string>
     <string name="delete_category_confirmation_message">Sei sicuro di voler eliminare questa categoria? I feed in questa categoria saranno spostati in \'Non categorizzato\'.</string>
     <string name="settings_auto_delete_period_disabled">Disabilitato</string>
     <string name="settings_auto_delete">Eliminazione automatica vecchi articoli</string>
@@ -275,7 +270,6 @@
     <string name="settings_theme_dark">Scuro</string>
     <string name="settings_theme_oled">Nero</string>
     <string name="icloud_connection_error">Spiacenti, non siamo in grado di connetterci a iCloud. Controlla se hai effettuato l\'accesso, se iCloud Drive è attivo e se hai spazio disponibile - codice errore: %s.</string>
-    <string name="delete_feed_confirmation_title">Eliminare il feed?</string>
     <string name="delete_feed_confirmation_message">Sei sicuro di voler eliminare questo feed? L\'azione non può essere annullata.</string>
     <string name="delete_feed_button">Elimina feed</string>
     <string name="feed_fetch_failed_tooltip">Aggiornamento feed fallito. Per favore controlla se il sito funziona</string>
@@ -294,7 +288,6 @@
     <string name="reset_button">Ripristina</string>
     <string name="settings_reading_behavior">Comportamento di lettura</string>
     <string name="settings_sync_and_storage">Sincronizzazione &amp; Archiviazione</string>
-    <string name="settings_about_and_support">Informazioni &amp; Supporto</string>
     <string name="settings_clear_downloaded_articles">Elimina le copie offline</string>
     <string name="settings_clear_downloaded_articles_dialog_title">Eliminare le copie offline?</string>
     <string name="settings_clear_downloaded_articles_dialog_message">Questo eliminerà tutte le copie offline degli articoli completi. L’azione non può essere annullata.</string>
@@ -370,7 +363,6 @@
     <string name="article_bookmarked_content_description">Salvato nei segnalibri</string>
     <string name="next">Successivo</string>
     <string name="delete_all_feeds_in_category">Elimina tutti i feed</string>
-    <string name="delete_all_feeds_confirmation_title">Eliminare tutti i feed in questa categoria?</string>
     <string name="delete_all_feeds_confirmation_message">Sei sicuro di voler eliminare tutti i feed in questa categoria? Questa azione non può essere annullata.</string>
     <string name="settings_appearance">Aspetto</string>
     <string name="sort_and_filter_button">Ordina e filtra</string>
@@ -500,7 +492,6 @@
     <string name="desktop_account_updating">Aggiornamento dell’account…</string>
     <string name="desktop_dropbox_restart_authorization">Ricomincia</string>
     <string name="desktop_dropbox_code_required">Inserisci il codice di autorizzazione di Dropbox.</string>
-    <string name="desktop_feed_selection_count">%d selezionati</string>
     <string name="desktop_clear_feed_selection">Deseleziona</string>
     <string name="desktop_expand_all_feeds">Espandi tutto</string>
     <string name="desktop_collapse_all_feeds">Comprimi tutto</string>
@@ -512,7 +503,6 @@
     <string name="menu_window">Finestra</string>
     <string name="menu_minimize">Riduci a icona</string>
     <string name="menu_zoom">Ingrandisci</string>
-    <string name="menu_toggle_sidebar">Mostra/nascondi barra laterale</string>
     <string name="desktop_new_category_menu">Nuova categoria…</string>
     <string name="desktop_settings_preview_title">Anteprima</string>
     <string name="feed_suggestions_empty_catalog">Non sono disponibili suggerimenti di feed.</string>

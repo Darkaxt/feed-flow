@@ -36,8 +36,7 @@
     <string name="open_source_licenses">Licenzas de código aberto</string>
     <string name="open_website_button">Abrir sitio web</string>
     <string name="retry_button">Volver a intentar</string>
-    <string name="done_button">OK</string>
-    <string name="issue_report_title">Informa dunha incidencia con FeedFlow</string>
+    <string name="ok_button">OK</string>
     <string name="new_category_hint">Novo nome da categoría</string>
     <string name="no_category">Sen categorizar</string>
     <string name="drawer_title_categories">Categorías</string>
@@ -53,7 +52,6 @@
     <string name="about_menu_contribute_translations">Axuda a traducir</string>
     <string name="search_no_data">Sen resultados para %s.</string>
     <string name="search_placeholder">Buscar…</string>
-    <string name="search_hint_title">Escribe…</string>
     <string name="settings_title_feed">Canle</string>
     <string name="account_disconnect_button">Desconectar</string>
     <string name="last_download">Última descarga: %s</string>
@@ -99,7 +97,6 @@
     <string name="settings_toggle_show_read_articles">Mostrar nas listas os artigos lidos</string>
     <string name="no_feed_modal_message">Podes engadir manualmente unha canle, tamén podes importar as túas subscricións desde outro lector RSS, ou tamén podes sincronizar a conta con outro dispositivo (ferramenta en fase beta).</string>
     <string name="read_articles_empty_screen_message">Nada por aquí, hora de comezar a ler!</string>
-    <string name="search_hint_subtitle">os resultados aparecerán automaticamente</string>
     <string name="account_connect_button">Conectar</string>
     <string name="backup_button">Copia de apoio</string>
     <string name="link_copied_success">Ligazón copiada correctamente!</string>
@@ -135,8 +132,6 @@
     <string name="link_opening_preference_default">Igual que no axuste da app</string>
     <string name="link_opening_preference_internal_browser">Navegador da app</string>
     <string name="link_opening_preference_preferred_browser">Navegador favorito</string>
-    <string name="delete_category_confirmation_title">Eliminar categoría?</string>
-    <string name="delete_category_close_button">Pechar</string>
     <string name="settings_auto_delete">Borrado automático</string>
     <string name="settings_auto_delete_period_one_week">Anterior a 1 semana</string>
     <string name="settings_auto_delete_period_one_month">Anterior a 1 mes</string>
@@ -203,7 +198,6 @@
     <string name="icloud_connection_error">Lamentamos non poder conectar con iCloud. Comproba se iniciaches sesión, iCloud Drive está activada e tes espazo abondo - error code: %s.</string>
     <string name="open_feed_settings">Axustes da canle</string>
     <string name="reader_mode_browser_button_content_description">Abrir no navegador</string>
-    <string name="delete_feed_confirmation_title">Eliminar canle?</string>
     <string name="delete_feed_confirmation_message">Tes certeza de querer eliminar esta canle? Esta acción non se pode desfacer.</string>
     <string name="delete_feed_button">Eliminar canle</string>
     <string name="feed_fetch_failed_tooltip">Fallou a actualización da canle, comproba se esa web é accesible</string>
@@ -342,7 +336,6 @@
     <string name="next">Seguinte</string>
     <string name="settings_theme_oled">Negro</string>
     <string name="delete_all_feeds_in_category">Eliminar todas as canles</string>
-    <string name="delete_all_feeds_confirmation_title">Eliminar todas as canles desta categoría?</string>
     <string name="delete_all_feeds_confirmation_message">Tes certeza de querer eliminar todas as canles nesta categoría? A acción non é reversible.</string>
     <string name="feed_suggestions_title">Suxestión de canles</string>
     <string name="feed_suggestions_description">Busca e engade canles á túa colección</string>
@@ -350,7 +343,6 @@
     <string name="settings_reading_behavior">Modo de lectura</string>
     <string name="settings_sync_and_storage">Sincronización e Almacenaxe</string>
     <string name="settings_appearance">Aparencia</string>
-    <string name="settings_about_and_support">Sobre e Axuda</string>
     <string name="dropbox_auth_code_expired">O código de autenticación xa non é válido. Inténtao outra vez.</string>
     <string name="google_drive_auth_retry">Tes que volver a autenticarte para seguir usando a sincronización Google Drive. Vai a Contas e volve a acceder.</string>
     <string name="notification_category_body">Tes novos artigos en %s</string>

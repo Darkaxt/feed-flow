@@ -45,6 +45,7 @@ import androidx.compose.material.icons.outlined.Sync
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.SideEffect
@@ -124,7 +125,7 @@ internal fun SettingsContent(
         DesktopSettingsCategory.STORAGE to strings.settingsStorage,
         DesktopSettingsCategory.FEED_LIST to strings.settingsFeedListTitle,
         DesktopSettingsCategory.READING to strings.settingsReadingTitle,
-        DesktopSettingsCategory.ABOUT to strings.settingsAboutAndSupport,
+        DesktopSettingsCategory.ABOUT to strings.settingsAboutAndHelp,
     )
     val categoryListState = rememberSingleSelectionLazyListState(initialSelectedKey = initialCategory)
     val categoryStyle = rememberDesktopSidebarItemStyle()
@@ -672,6 +673,7 @@ internal fun ConfirmationSetting(
     title: String,
     dialogTitle: String,
     dialogMessage: String,
+    confirmLabel: String,
     onConfirm: () -> Unit,
     enabled: Boolean = true,
     supportingText: String? = null,
@@ -698,6 +700,8 @@ internal fun ConfirmationSetting(
                 }
             },
             onDismiss = { visible = false },
+            confirmLabel = confirmLabel,
+            destructive = destructive,
         )
     }
 }
@@ -763,7 +767,15 @@ internal fun SettingsBackLink(
     label: String,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    depth: Int = BACK_DEPTH_SECTION,
 ) {
+    val dispatcher = LocalSettingsBackDispatcher.current
+    val currentOnBack by rememberUpdatedState(onBack)
+    DisposableEffect(dispatcher, depth) {
+        val entry = SettingsBackDispatcher.Entry(depth) { currentOnBack() }
+        dispatcher?.register(entry)
+        onDispose { dispatcher?.unregister(entry) }
+    }
     val color = JewelTheme.globalColors.outlines.focused
     Row(
         modifier = modifier

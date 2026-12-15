@@ -27,8 +27,6 @@
     <string name="import_dialog_title">Chọn file OPML</string>
     <string name="action_save">Lưu</string>
     <string name="rename_feed_source_name_button">Đổi tên</string>
-    <string name="search_hint_title">Bắt đầu nhập…</string>
-    <string name="search_hint_subtitle">kết quả sẽ hiện tự động</string>
     <string name="link_copied_success">Đã sao chép liên kết!</string>
     <string name="settings_accounts">Tài khoản</string>
     <string name="settings_help_title">Trợ giúp</string>
@@ -71,14 +69,13 @@
     <string name="dropbox_sync_common_description">Kết nối tài khoản Dropbox của bạn để đồng bộ các nguồn tin, danh mục, bài viết đã đọc và đã lưu giữa các thiết bị Android, iOS, iPadOS và máy tính để bàn. Dữ liệu sẽ được lưu trong một thư mục dành riêng cho ứng dụng; FeedFlow không có quyền truy cập vào bất kỳ file nào của bạn.</string>
     <string name="last_download">Tải xuống lần cuối: %s</string>
     <string name="wrong_link_report_title">Các nguồn tin sau đây không được thêm vào vì chúng không hợp lệ</string>
-    <string name="done_button">OK</string>
+    <string name="ok_button">OK</string>
     <string name="settings_title_feed">Nguồn tin</string>
     <string name="browser_selection_button">Trình duyệt</string>
     <string name="delete_feed">Xóa</string>
     <string name="mark_all_read_button">Đánh dấu đã đọc hết</string>
     <string name="load_file_error_message">Không thể đọc file</string>
     <string name="retry_button">Thử lại</string>
-    <string name="issue_report_title">Báo lỗi với FeedFlow</string>
     <string name="drawer_title_categories">Phân loại</string>
     <string name="issue_content_title">Vấn đề gặp phải</string>
     <string name="drawer_title_read">Đã đọc</string>
@@ -135,10 +132,8 @@
     <string name="link_opening_preference_preferred_browser">Mở bằng trình duyệt</string>
     <string name="link_opening_preference_default">Giống cài đặt ứng dụng</string>
     <string name="fresh_rss_password_hint">Mật khẩu FreshRSS API (Cài đặt &gt; Hồ sơ)</string>
-    <string name="delete_category_close_button">Đóng</string>
     <string name="settings_auto_delete">Tự động xóa bài viết cũ</string>
     <string name="settings_auto_delete_period_disabled">Không</string>
-    <string name="delete_category_confirmation_title">Xóa danh mục?</string>
     <string name="delete_category_confirmation_message">Bạn có chắc muốn xóa danh mục này? Các nguồn tin trong danh mục này sẽ được chuyển đến Chưa phân loại.</string>
     <string name="settings_auto_delete_period_two_weeks">Hai tuần</string>
     <string name="feed_url_help_text">Thêm nguồn tin, trang web hoặc liên kết kênh YouTube bất kỳ. Nguồn tin sẽ được tự động phát hiện khi có thể.</string>
@@ -203,7 +198,6 @@
     <string name="icloud_connection_error">Rất tiếc, chúng tôi không thể kết nối với iCloud. Vui lòng kiểm tra xem bạn đã đăng nhập chưa, iCloud Drive đã được bật chưa và bạn còn dung lượng trống không - error code: %s.</string>
     <string name="open_feed_settings">Thiết lập nguồn tin</string>
     <string name="reader_mode_browser_button_content_description">Mở trong trình duyệt</string>
-    <string name="delete_feed_confirmation_title">Xóa nguồn tin?</string>
     <string name="delete_feed_confirmation_message">Bạn có chắc muốn xóa nguồn tin này? Thao tác này không thể hoàn tác.</string>
     <string name="delete_feed_button">Xóa nguồn tin</string>
     <string name="feed_fetch_failed_tooltip">Cập nhật nguồn tin thất bại. Vui lòng kiểm tra trạng thái trang web</string>
@@ -298,7 +292,6 @@
     <string name="reset_button">Đặt lại</string>
     <string name="settings_reading_behavior">Thói quen đọc</string>
     <string name="settings_sync_and_storage">Đồng bộ &amp; lưu trữ</string>
-    <string name="settings_about_and_support">Giới thiệu &amp; hỗ trợ</string>
     <string name="bazqux_account_connected">Tài khoản BazQux của bạn đã được kết nối thành công</string>
     <string name="no_bazqux_sync_yet">Dữ liệu chưa được đồng bộ hóa</string>
     <string name="bazqux_last_sync">Lần cuối đồng bộ: %s</string>
@@ -357,7 +350,6 @@
     <string name="date_format_iso">Năm-Tháng-Ngày</string>
     <string name="next">Kế tiếp</string>
     <string name="delete_all_feeds_in_category">Xóa tất cả nguồn tin</string>
-    <string name="delete_all_feeds_confirmation_title">Xóa tất cả nguồn tin trong danh mục?</string>
     <string name="delete_all_feeds_confirmation_message">Bạn có chắc muốn xóa tất cả nguồn tin trong danh mục này? Thao tác này không thể hoàn tác.</string>
     <string name="settings_appearance">Giao diện</string>
     <string name="category_name_already_exists">Tên danh mục đã tồn tại</string>
@@ -493,7 +485,6 @@
     <string name="desktop_account_updating">Đang cập nhật tài khoản…</string>
     <string name="desktop_dropbox_restart_authorization">Bắt đầu lại</string>
     <string name="desktop_dropbox_code_required">Nhập mã xác thực từ Dropbox.</string>
-    <string name="desktop_feed_selection_count">%d đã chọn</string>
     <string name="desktop_clear_feed_selection">Xóa mục đã chọn</string>
     <string name="desktop_expand_all_feeds">Mở rộng tất cả</string>
     <string name="desktop_collapse_all_feeds">Thu gọn tất cả</string>
@@ -505,7 +496,6 @@
     <string name="menu_window">Cửa sổ</string>
     <string name="menu_minimize">Thu nhỏ</string>
     <string name="menu_zoom">Phóng to</string>
-    <string name="menu_toggle_sidebar">Bật/tắt thanh bên</string>
     <string name="desktop_new_category_menu">Danh mục mới…</string>
     <string name="desktop_settings_preview_title">Xem trước</string>
     <string name="feed_suggestions_empty_catalog">Không có nguồn tin đề xuất nào.</string>
@@ -650,4 +640,25 @@
     <string name="settings_feed_list_scale_default">Mặc định</string>
     <string name="settings_reading_title">Đọc</string>
     <string name="settings_notification_mode_article_desc">Hiện thông báo cho mỗi một bài viết mới, kèm tựa đề và hình ảnh nếu có.</string>
+    <string name="no_feeds_yet_title">Chưa có nguồn tin nào</string>
+    <string name="sync_with_account_button">Đồng bộ bằng một tài khoản</string>
+    <string name="feed_suggestions_link">Nguồn tin gợi ý</string>
+    <string name="import_from_opml_button">Nhập từ OPML</string>
+    <string name="remove_blocked_word">Gỡ %s</string>
+    <string name="remove_blocked_word_confirmation_title">Bỏ từ khóa đã chặn?</string>
+    <string name="remove_blocked_word_confirmation_message">Những bài viết có chứa “%s” sẽ hiển thị trở lại.</string>
+    <string name="remove_blocked_word_button">Bỏ</string>
+    <string name="dropbox_auth_retry">Dropbox hiện không còn chấp nhận truy cập từ FeedFlow. Để tiếp tục đồng bộ hóa, hãy vào mục Tài khoản, hủy liên kết Dropbox rồi liên kết lại.</string>
+    <string name="delete_named_title">Xóa %s?</string>
+    <string name="delete_all_feeds_in_named_category_title">Xóa toàn bộ nguồn tin trong %s?</string>
+    <string name="move_feed_named_title">Di chuyển %s đến</string>
+    <string name="move_feeds_count_title">Di chuyển %d nguồn tin đến</string>
+    <string name="move_button">Di chuyển</string>
+    <string name="clear_button">Xóa</string>
+    <string name="turn_on_button">Bật</string>
+    <string name="remove_button">Gỡ</string>
+    <string name="add_button">Thêm</string>
+    <string name="settings_about_and_help">Giới thiệu &amp; trợ giúp</string>
+    <string name="report_issue_email_copied">Không tìm thấy ứng dụng email nào. Đã sao chép địa chỉ hỗ trợ.</string>
+    <string name="help_menu_about_app">Về FeedFlow</string>
 </resources>

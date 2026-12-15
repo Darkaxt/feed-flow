@@ -201,7 +201,7 @@ class ReaderModeViewModelTest : KoinTestBase() {
             val successState = awaitItem() as ReaderModeState.Success
             assertEquals("Cached content", successState.readerModeData.content)
             assertEquals("Cached Article", successState.readerModeData.title)
-            assertEquals("https://example.com", successState.readerModeData.baseUrl)
+            assertEquals("https://example.com/articles/1", successState.readerModeData.baseUrl)
         }
     }
 
@@ -225,6 +225,7 @@ class ReaderModeViewModelTest : KoinTestBase() {
             assertEquals("Content", successState.readerModeData.content)
             assertEquals("Original title", successState.readerModeData.title)
             assertEquals(urlInfo.id, successState.readerModeData.id.id)
+            assertEquals("https://example.com/articles/2", successState.readerModeData.baseUrl)
         }
     }
 
@@ -371,14 +372,6 @@ class ReaderModeViewModelTest : KoinTestBase() {
     }
 
     @Test
-    fun `initial line height is default value`() = runTest {
-        assertEquals(
-            ReaderModeDefaults.LINE_HEIGHT,
-            viewModel.readerFontSettingsState.value.lineHeight,
-        )
-    }
-
-    @Test
     fun `updateLineHeight updates settings and state`() = runTest {
         viewModel.readerFontSettingsState.test {
             assertEquals(ReaderModeDefaults.LINE_HEIGHT, awaitItem().lineHeight)
@@ -419,21 +412,6 @@ class ReaderModeViewModelTest : KoinTestBase() {
     fun `updateTitleFontSize updates settings and state`() = runTest {
         viewModel.updateTitleFontSize(22)
         assertEquals(22, viewModel.readerFontSettingsState.value.titleFontSize)
-    }
-
-    @Test
-    fun `reset restores defaults`() = runTest {
-        viewModel.updateFontSize(30)
-        viewModel.updateLineHeight(6)
-
-        viewModel.updateFontSize(ReaderModeDefaults.FONT_SIZE)
-        viewModel.updateLineHeight(ReaderModeDefaults.LINE_HEIGHT)
-
-        assertEquals(ReaderModeDefaults.FONT_SIZE, viewModel.readerFontSettingsState.value.fontSize)
-        assertEquals(
-            ReaderModeDefaults.LINE_HEIGHT,
-            viewModel.readerFontSettingsState.value.lineHeight,
-        )
     }
 
     @Test

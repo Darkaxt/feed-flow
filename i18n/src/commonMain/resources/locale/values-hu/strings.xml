@@ -10,7 +10,7 @@
     <string name="no_feeds_found_message">Nem találhatók hírforrások, adjon hozzá egyet!</string>
     <string name="no_feeds_add_one_message">Nem találhatók hírforrások, adjon hozzá egyet</string>
     <string name="refresh_feeds">Hírforrások frissítése</string>
-    <string name="done_button">OK</string>
+    <string name="ok_button">OK</string>
     <string name="issue_content_template">Írja le a problémát, adja meg a használt platformot, az alkalmazás verzióját, és küldjön egy hivatkozást ahhoz az RSS-hírforráshoz, amely a problémát okozza. Ha lehetséges, csatoljon egy képernyőképet és az OPML-fájlt is</string>
     <string name="about_button">Névjegy</string>
     <string name="report_issue_button">Hibajelentés</string>
@@ -27,7 +27,6 @@
     <string name="wrong_link_report_title">A következő hírforrások nem lettek hozzáadva, mert érvénytelenek</string>
     <string name="open_source_licenses">Nyílt forráskódú licencek</string>
     <string name="browser_selection_button">Böngésző</string>
-    <string name="issue_report_title">FeedFlow alkalmazással kapcsolatos probléma jelentése</string>
     <string name="export_dialog_title">OPML-fájl mentése</string>
     <string name="empty_feed_message">Itt nincs semi olvasnivaló!</string>
     <string name="export_feeds_button">Hírforrások exportálása OPML-fájlba</string>
@@ -85,8 +84,6 @@
     <string name="menu_copy_link_comments">Megjegyzések hivatkozásának másolása</string>
     <string name="search_no_data">Nincs találat erre: %s.</string>
     <string name="search_placeholder">Keresés…</string>
-    <string name="search_hint_title">Gépeljen ide…</string>
-    <string name="search_hint_subtitle">a találatok automatikusan meg fognak jelenni</string>
     <string name="settings_help_title">Súgó</string>
     <string name="settings_crash_reporting">Hibajelentések küldése összeomlásokról névtelenül</string>
     <string name="account_connect_button">Összekapcsolás</string>
@@ -108,7 +105,6 @@
     <string name="account_text_field_password">Jelszó</string>
     <string name="link_opening_preference_internal_browser">Beépített böngésző</string>
     <string name="delete_category_confirmation_message">Biztosan törölni szeretné ezt a kategóriát? A kategória összes hírforrása át lesz helyezve a kategorizálatlan részbe.</string>
-    <string name="delete_category_close_button">Bezárás</string>
     <string name="settings_auto_delete">Régi cikkek automatikus törlése</string>
     <string name="settings_auto_delete_period_disabled">Letiltva</string>
     <string name="settings_auto_delete_period_one_week">Egy hétnél régebbiek</string>
@@ -156,7 +152,6 @@
     <string name="fresh_rss_url_hint">A FreshRss API-végpont, például: %s</string>
     <string name="link_opening_preference_default">Megegyezik az alkalmazás beállításaival</string>
     <string name="link_opening_preference_preferred_browser">Kedvenc böngésző</string>
-    <string name="delete_category_confirmation_title">Biztosan törli a kategóriát?</string>
     <string name="account_refresh_progress">Frissítés folyamatban</string>
     <string name="dropbox_sync_desktop_description">Az összekapcsolás gombra kattintva/koppintva átirányítjuk a Dropbox weboldalára. A fiók összekapcsolása után másolja ki a hitelesítési kódot, és adja meg itt az alkalmazásban</string>
     <string name="dropbox_confirm_button">Megerősítés</string>
@@ -203,7 +198,6 @@
     <string name="settings_theme_light">Világos</string>
     <string name="settings_theme_dark">Sötét</string>
     <string name="icloud_connection_error">Nem sikerült csatlakozni az iCloudhoz. Ellenőrizze, hogy be van-e jelentkezve vagy az iCloud Drive be van-e kapcsolva, és van-e elegendő szabad hely az eszközön - hibakód: %s.</string>
-    <string name="delete_feed_confirmation_title">Biztosan törli a hírforrást?</string>
     <string name="delete_feed_confirmation_message">Biztosan törölni szeretné ezt a hírforrást? Ez a művelet nem vonható vissza.</string>
     <string name="delete_feed_button">Hírforrás törlése</string>
     <string name="feed_fetch_failed_tooltip">Nem sikerült frissíteni a hírforrást. Ellenőrizze, hogy az oldal működik-e</string>
@@ -416,7 +410,6 @@
     <string name="account_disconnect_server_message">A hírcsatornák, cikkek, könyvjelzők és olvasott státusz eltávolításra kerülnek erről az eszközről. A szerveren lévő fiókod nem változik, és ha újra csatlakozol, visszatölti azt. A csatlakozáskor kicserélt feedek nem kerülnek vissza.</string>
     <string name="account_disconnect_backup_message">A FeedFlow megszakítja a biztonsági mentést. A feedjeid és cikkeid ezen az eszközön maradnak, és a meglévő biztonsági mentés nem törlődik.</string>
     <string name="change_category">Csoport változtatása</string>
-    <string name="desktop_feed_selection_count">%d jelölve</string>
     <string name="desktop_clear_feed_selection">Jelölés törlése</string>
     <string name="desktop_expand_all_feeds">Összes mutatása</string>
     <string name="desktop_collapse_all_feeds">Összes bezárása</string>
@@ -464,7 +457,6 @@
     <string name="menu_window">Ablak</string>
     <string name="menu_minimize">Kicsinyítés</string>
     <string name="menu_zoom">Nagyítás</string>
-    <string name="menu_toggle_sidebar">Oldalsáv bekapcsolás</string>
     <string name="desktop_new_category_menu">Új csoport…</string>
     <string name="desktop_settings_preview_title">Előnézet</string>
     <string name="desktop_settings_search_placeholder">Beállítás keresése</string>
@@ -496,7 +488,6 @@
     <string name="next">Következő</string>
     <string name="settings_theme_oled">Fekete</string>
     <string name="delete_all_feeds_in_category">Összes csatorna törlése</string>
-    <string name="delete_all_feeds_confirmation_title">A csoportból törüljem a hírcstornákat?</string>
     <string name="delete_all_feeds_confirmation_message">Biztos törülni akarod a csoport csatornáit? Nem lehet a műveletet visszaállítani.</string>
     <string name="support_paywall_title">Segítsd a FeedFlow-t gyarapodni💙</string>
     <string name="support_purchase_thank_you_title">Elképesztő vagy! 🎉</string>
@@ -531,7 +522,6 @@
     <string name="settings_reading_behavior">Olvasási szokások</string>
     <string name="settings_sync_and_storage">Szinkronizálás és tárhely</string>
     <string name="settings_appearance">Megjelenés</string>
-    <string name="settings_about_and_support">Applikáció ismertetés és segélykérés</string>
     <string name="settings_clear_downloaded_articles">Törüld a helyi másolatokat</string>
     <string name="settings_clear_downloaded_articles_dialog_title">Törülöd a helyi másolatokat?</string>
     <string name="settings_clear_downloaded_articles_dialog_message">Törlődnek a helyi cikkek mentései.</string>

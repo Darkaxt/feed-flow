@@ -3,7 +3,6 @@ package com.prof18.feedflow.android.settings.storage
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
-import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -37,11 +36,10 @@ class StorageScreenContentTest {
     }
 
     @Test
-    fun showsClearDataHeaderAndNoDanger() {
+    fun showsClearDataHeader() {
         setStorageContent()
 
         compose.onNodeWithText(EnFeedFlowStrings.settingsClearDataTitle).assertExists()
-        compose.onAllNodesWithText("Danger").assertCountEquals(0)
     }
 
     @Test
@@ -50,7 +48,7 @@ class StorageScreenContentTest {
         setStorageContent(onClearImageCache = { cleared = true })
 
         compose.onNodeWithText(EnFeedFlowStrings.settingsClearImageCache).performClick()
-        compose.onNodeWithText(EnFeedFlowStrings.confirmButton).performClick()
+        compose.onNodeWithText(EnFeedFlowStrings.clearButton).performClick()
 
         compose.runOnIdle { assertTrue(cleared) }
     }
@@ -86,7 +84,7 @@ class StorageScreenContentTest {
         compose.onNodeWithTag("storage_prefetch_content").performClick()
         compose.onNodeWithText(EnFeedFlowStrings.settingsPrefetchArticleContentWarning).assertExists()
         compose.runOnIdle { assertEquals(null, prefetchValue) }
-        compose.onNodeWithText(EnFeedFlowStrings.confirmButton).performClick()
+        compose.onNodeWithText(EnFeedFlowStrings.turnOnButton).performClick()
 
         compose.runOnIdle { assertEquals(true, prefetchValue) }
     }

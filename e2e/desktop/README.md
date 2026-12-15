@@ -43,20 +43,19 @@ The app reads these properties only in debug builds. A passing test deletes its 
 
 ## Known limitations
 
-- Menu-bar keyboard shortcuts (for example Cmd+N for Add feed) do not reach the app: Spectre sends synthetic keys to the Compose window, and the native macOS menu bar does not see them. Keys handled inside a window, such as Escape, Enter and the arrow keys, work.
-- Spectre's attach API has no secondary click. Sidebar feed and category menus open with Shift+F10 on the focused row (`Flow.openSidebarMenu`). Article and search-result menus cannot be opened: clicking a row moves focus into the reader pane and no key returns it to the row, so those steps are not covered.
+- Menu-bar keyboard shortcuts (for example Cmd+N for Add feed) do not reach the app: Spectre sends synthetic keys to the Compose window, and the native macOS menu bar does not see them. Keys handled inside a window, such as Escape, Enter, the arrow keys and the Cmd+W close shortcut, work. `Flow.closeWindow` sends Cmd+W, which goes to the focused window, so call it right after acting in the window it closes.
+- Spectre's attach API has no secondary click. Sidebar feed and category menus open with Shift+F10 on the focused row (`Flow.openSidebarMenu`). Article and search-result menus are not covered yet: clicking a row moves focus into the reader pane. Escape returns focus from the reader to the open article's row (DSK-010), but no flow opens an article menu from there yet.
+- DSK-010 runs in the two-pane layout only. Escape in the single-pane layout (reader as its own screen) and in reader fullscreen is checked by hand, because Spectre cannot resize the window.
 - Window screenshots are refused on the attach path; evidence uses Spectre's `capture`, which returns a PNG of the window's content.
 - Spectre cannot resize windows, so flows run in the 1280×800 two-pane layout only.
-- Main window geometry across restarts has no flow: Spectre cannot move or resize windows, and the rule restarts the app by killing it, so the orderly close that saves the geometry never runs. `FeedFlowWindowStateStoreTest` covers the stored values and `MainWindowCloseSequenceTest` the close order; WinKeep's own native tests cover the restore.
+- Main window geometry across restarts has no flow: Spectre cannot move or resize windows, and the rule restarts the app by killing it, so the orderly close that saves the geometry never runs. `FeedFlowWindowStateStoreTest` covers the stored values and `MainWindowCloseSequenceTest` the close order; WinKeep's own native tests cover the restore. Quit now on the close-time sync screen has no flow for the same reason: `BackupInProgressScreenTest` and `MainWindowCloseSequenceTest` cover it. Hiding the main window on close (macOS) has no flow either, because the Dock and the quit handler need the real app: `MainWindowVisibilityTest` covers the rule, and the Dock, quit and logout paths are manual checks.
 - The database error window that replaces the main window when the database stops working after startup (storage lost, corruption) has no flow. The database runs in WAL mode, so the connections the app already holds keep working after its data folder is moved or locked; only a write on a thread without a connection fails, and the app's IO threads stay busy (image loading, live queries), so a flow cannot make the next write open a new connection. A moved folder is also recreated by the app, after which SQLite opens a fresh empty database instead of failing. `DatabaseFailureUncaughtHandlerTest` covers which failures open it, including a real driver whose folder was deleted.
-- The NoFeedsDialog cannot be reached: its only trigger, `onEmptyStateClick`, is passed to `DesktopHomeScreenContent` but never called. SM-001 asserts the empty-state message only.
 - Article images are inside the clickable row, whose merged semantics drop the image test tags (`article_image_*`), so flows cannot assert that an image is shown or hidden; SM-009 checks the persisted setting instead.
 - SM-004: removing a bookmark from the reader toolbar has no confirmation on desktop (`removeBookmarkDialogMessage` has no desktop caller).
-- SM-005: the article list's footer "Mark all as read" button acts without a confirmation; the confirmation belongs to the File menu entry, which Spectre cannot reach.
+- SM-005: the article list's footer "Mark all as read" button acts without a confirmation; the confirmation belongs to the Feed menu entry, which Spectre cannot reach.
 - SM-007: the desktop reader has no "Listen to article" action (`readerModeTtsListen` has no desktop caller), and the long-press tooltip step is an Android gesture.
 - REG-101: the Add feed window stays open after a successful add, ready for the next feed; the flow closes it.
 - REG-104, REG-129, REG-131, REG-183: desktop has no feed list screen and no article-list "more" menu, so Feed settings opens from the sidebar feed menu. REG-104 does not cover the fetch-failed warning, which no seed profile provides.
-- REG-147: the empty-library view offers Add feed and Import and export only; the Accounts and Feed Suggestions buttons are in the unreachable NoFeedsDialog.
 - REG-148, REG-158: desktop has a next-feed button in the article list footer instead of the pull gesture.
 - REG-155: "Open another feed" shows only while the sidebar is hidden, and shows the sidebar.
 - REG-157: desktop reorders by dragging sidebar rows directly; there are no reorder toggles.
@@ -67,21 +66,24 @@ The app reads these properties only in debug builds. A passing test deletes its 
 - REG-109: the feed order is changed in Settings → Feed list → Sort by Date; desktop has no home "Sort & filter" menu.
 - DSK-006: Jewel's Markdown renderer exposes an inline image to accessibility by its Markdown source (`![alt](url)`), so the flow finds the image by its alt text in a node of its own; it cannot check that the image loaded.
 - REG-163: the row merges its title and image into one node, so the flow checks every RTL row renders; it cannot compare image and title positions.
-- REG-169: the Bookmarks footer's Mark all as read acts without the bookmarks-specific confirmation, which belongs to the File menu entry.
+- REG-169: the Bookmarks footer's Mark all as read acts without the bookmarks-specific confirmation, which belongs to the Feed menu entry.
 - REG-184: the large-content articles point at e2e.feedflow.local, so the reader shows "Unable to parse article"; the flow follows the selected row.
 - REG-121: the Reading pane has no Browser row; desktop opens links in the system default browser.
 - REG-123: the Android-only background refresh Wi-Fi and charging restrictions are skipped.
 - REG-124: desktop has no home "more" menu; the flow uses the Refresh feeds toolbar button (not pressed), Settings → Feed list for order and read articles, and Settings → Storage → Delete week-old articles.
 - REG-132: the crash-reporting switch renders only in release builds, so the flow asserts it is absent.
 - REG-172: the sidebar is toggled with the article list toolbar's navigation button; the View menu shortcut is not reachable.
-- iCloud is unavailable in this debug build: the Accounts subpage (Settings → Sync & refresh → Accounts) has no iCloud entry (setupICloudSupport() in Main.kt). REG-118 covers Dropbox only, and REG-138 and REG-142 check the entry is absent.
+- iCloud is unavailable in this debug build: the Accounts subpage (Settings → Sync & refresh → Accounts) has no iCloud entry (setupICloudSupport() in Main.kt). REG-118 covers Dropbox only and checks the entry is absent; REG-138 and REG-142 are not applicable (see below).
 - REG-117: the server subscriptions warning is not on desktop (`serverAccountSubscriptionsWarning` has no desktop caller), so its restart step is skipped.
 - REG-120: the CSV rows reference the feed by an id derived from the original OPML URL, so this flow imports the committed OPML unchanged; its e2e.feedflow.local host is an mDNS name that fails locally after Done.
 - REG-133: the home pending-upload action lives only in the native File menu; the flow checks the Back up now button on the linked Dropbox account instead, without running it.
+- The toolbar double-click does nothing beyond two scroll-to-top taps; DesktopWorkspaceActionsTest covers it, because a refresh that finds no new articles leaves nothing a Spectre flow can observe.
+- Menu bar labels, order, enabled state and shortcuts are covered by DesktopMenuBarStructureTest and DesktopWorkspaceMenuTest, because Spectre cannot reach the native menu bar.
 - REG-134, REG-162, REG-167: the article list scrolls with Spectre's scroll wheel; rows are tall, so a flow scrolls in steps of 30 notches.
 - DSK-001: while a query is active the Settings sidebar lists results instead of panes, and the row highlight is a timed tint with no semantics, so the flow checks the About pane heading and the row.
 - DSK-002: the menu-bar shortcuts do not reach the app (see above); the flow checks the reader's Next button, which backs the same Article menu action.
-- Settings has no in-window button; flows open it through the sidebar's add menu ("Import feed from OPML"), then pick the pane.
+- Help → About FeedFlow has no flow: it exists only on Windows and Linux, and the suite runs on macOS, where About lives in the native application menu that Spectre cannot reach. DSK-005 and REG-125 cover the About & help page it opens.
+- Settings has no in-window button; flows answer the file picker with a cancel, open Settings through the sidebar's add menu ("Import feed from OPML"), then pick the pane.
 
 ## Not applicable on desktop
 
@@ -94,9 +96,12 @@ The app reads these properties only in debug builds. A passing test deletes its 
 | REG-137 | 137-reading-behavior-browser-selector-persistence.yaml | Desktop opens links in the system default browser; BrowserManager.kt has no browser list. |
 | REG-156 | 156-feed-source-reorder-smoke.yaml | Feature not in the desktop app: there is no feed list screen in Settings (`grep -rln "feedSourceList" desktopApp/src/jvmMain` prints nothing); desktop reorders in the sidebar, covered by REG-157. |
 | REG-164 | 164-drawer-swipe-gesture.yaml | Android edge-swipe gesture; desktop has no drawer gesture in the two-pane layout. |
+| REG-193 | 193-search-swipe-actions.yaml | Desktop search turns swipe actions off (`DesktopSearchScreenContent.kt` passes `SwipeActionType.NONE`). |
 | REG-111 | 111-reader-image-viewer.yaml | Feature not in the desktop app: no reader image viewer (`grep -rli "imageViewer" desktopApp/src/jvmMain` prints nothing; the viewer is Android's `ReaderModeE2eIds.IMAGE_VIEWER`). |
 | REG-165 | ios/regression/165-ios-reader-scroll-retention.yaml | iOS background/foreground cycle. |
 | REG-166 | 166-reader-rotation-retention.yaml | Device rotation. |
+| REG-138 | 138-cloud-provider-disconnect.yaml | iCloud is not in the desktop debug build (setupICloudSupport() in Main.kt), so there is no iCloud account to unlink; REG-118 checks the entry is absent. |
+| REG-142 | 142-icloud-provider-backup.yaml | iCloud is not in the desktop debug build (same check as REG-138), so there is no iCloud Backup action. |
 | REG-174 | 174-podcast-audio-playback.yaml | Feature not in the desktop app: no in-app audio playback; the desktop audio banner hands the episode to another app (covered by REG-173). |
 | REG-175 | 175-now-playing-navigation.yaml | Feature not in the desktop app: no Now playing indicator (`audioNowPlaying` has no desktop caller). |
 | REG-176 | 176-reader-speech-playback.yaml | Feature not in the desktop app: no reader speech (`readerModeTtsListen` has no desktop caller). |

@@ -1,12 +1,10 @@
 package com.prof18.feedflow.android.settings
 
 import androidx.compose.ui.test.SemanticsMatcher
-import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
@@ -59,18 +57,17 @@ class SettingsScreenContentTest {
     }
 
     @Test
-    fun oldRowsAreGone() {
-        setContent()
-
-        compose.onAllNodesWithTag("settings_feeds_accounts").assertCountEquals(0)
-        compose.onAllNodesWithTag("settings_sync_storage").assertCountEquals(0)
-    }
-
-    @Test
     fun syncRowShowsSubtitle() {
         setContent()
 
         assertExistsAfterScroll(hasText(EnFeedFlowStrings.settingsSyncAndRefreshSubtitle))
+    }
+
+    @Test
+    fun aboutAndHelpRowIsShown() {
+        setContent()
+
+        assertExistsAfterScroll(hasText(EnFeedFlowStrings.settingsAboutAndHelp))
     }
 
     private fun assertExistsAfterScroll(matcher: SemanticsMatcher) {
@@ -85,7 +82,6 @@ class SettingsScreenContentTest {
             FeedFlowTheme {
                 ProvideFeedFlowStrings(rememberFeedFlowStrings()) {
                     SettingsScreenContent(
-                        appVersion = "1.0.0",
                         navigateBack = {},
                         navigateToFeeds = click("feed_source_list_settings_row"),
                         navigateToAddFeed = {},

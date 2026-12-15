@@ -63,7 +63,7 @@ class SettingsFlowsTest {
     fun `REG-114 appearance settings`() {
         val flow = e2e.start(Seed.ContentRich)
         flow.awaitText(SEED_NEWEST_TITLE)
-        assertTrue(flow.sidebarCount(flow.strings.drawerTitleTimeline) != null)
+        flow.await("the Timeline count") { flow.sidebarCount(flow.strings.drawerTitleTimeline) }
 
         flow.openSettings(flow.strings.settingsAppTitle)
         flow.choose(SETTINGS(flow), flow.strings.settingsTheme, flow.strings.settingsThemeDark)
@@ -105,7 +105,7 @@ class SettingsFlowsTest {
             flow.strings.settingsPrefetchArticleContent,
             flow.strings.settingsPrefetchArticleContentWarning,
         )
-        flow.clickIn(flow.strings.settingsPrefetchArticleContent, flow.strings.confirmButton)
+        flow.clickIn(flow.strings.settingsPrefetchArticleContent, flow.strings.turnOnButton)
         flow.awaitWindowGone(flow.strings.settingsPrefetchArticleContent)
         flow.await("prefetch on") {
             Unit.takeIf { flow.isSwitchOn(SETTINGS(flow), flow.strings.settingsPrefetchArticleContent) }
@@ -174,11 +174,11 @@ class SettingsFlowsTest {
         flow.cancelDialog(flow.strings.settingsClearDownloadedArticlesDialogTitle)
 
         flow.clickSettingsButton(flow.strings.settingsClearDownloadedArticles)
-        flow.confirmDialog(flow.strings.settingsClearDownloadedArticlesDialogTitle)
+        flow.confirmDialog(flow.strings.settingsClearDownloadedArticlesDialogTitle, flow.strings.deleteFeed)
         flow.awaitTextIn(flow.strings.settingsTitle, flow.strings.settingsOfflineCopiesDeleted)
 
         flow.clickSettingsButton(flow.strings.settingsClearImageCache)
-        flow.confirmDialog(flow.strings.settingsClearImageCacheDialogTitle)
+        flow.confirmDialog(flow.strings.settingsClearImageCacheDialogTitle, flow.strings.clearButton)
         flow.awaitTextIn(flow.strings.settingsTitle, flow.strings.settingsImageCacheCleared)
     }
 
@@ -212,7 +212,7 @@ class SettingsFlowsTest {
         flow.openSettings(flow.strings.settingsStorage)
         flow.clickSettingsButton(flow.strings.clearOldArticlesButton)
         val dialog = flow.dialogTitle()
-        flow.clickIn(dialog, flow.strings.confirmButton)
+        flow.clickIn(dialog, flow.strings.deleteFeed)
         flow.awaitWindowGone(dialog)
         flow.closeWindow(SETTINGS(flow))
         flow.openSearch()
@@ -226,7 +226,7 @@ class SettingsFlowsTest {
         val flow = e2e.start(Seed.ContentRich)
         flow.awaitText(SEED_NEWEST_TITLE)
 
-        flow.openSettings(flow.strings.settingsAboutAndSupport)
+        flow.openSettings(flow.strings.settingsAboutAndHelp)
         flow.awaitTextIn(SETTINGS(flow), flow.strings.reportIssueButton)
         flow.awaitTextIn(SETTINGS(flow), ABOUT_TEXT_START, exact = false)
         flow.clickSettingsButton(flow.strings.openSourceLicenses)
@@ -249,7 +249,7 @@ class SettingsFlowsTest {
         val flow = e2e.start(Seed.ContentRich)
         flow.awaitText(SEED_NEWEST_TITLE)
 
-        flow.openSettings(flow.strings.settingsAboutAndSupport)
+        flow.openSettings(flow.strings.settingsAboutAndHelp)
         flow.awaitTextIn(SETTINGS(flow), flow.strings.reportIssueButton)
         assertTrue(flow.nodesIn(SETTINGS(flow)).none { flow.strings.settingsCrashReporting in it.texts })
         flow.clickSettingsButton(flow.strings.aboutMenuFaq)
@@ -378,15 +378,19 @@ class SettingsFlowsTest {
         awaitWindowGone(title)
     }
 
-    private fun Flow.confirmDialog(title: String) {
+    private fun Flow.confirmDialog(title: String, label: String) {
         awaitWindow(title)
-        clickIn(title, strings.confirmButton)
+        clickIn(title, label)
         awaitWindowGone(title)
     }
 
     /** Opens Settings on a pane when the UI is in Italian. */
     private fun Flow.openSettingsIn(settingsTitle: String, pane: String) {
-        openAddMenuItem(ItFeedFlowStrings.importFeedButton, addButtonDescription = ItFeedFlowStrings.addFeed)
+        respondToFileDialog(null)
+        openAddMenuItem(
+            ItFeedFlowStrings.importFeedButton,
+            addButtonDescription = ItFeedFlowStrings.desktopAddFeedsButton,
+        )
         awaitWindow(settingsTitle)
         clickIn(settingsTitle, pane)
     }

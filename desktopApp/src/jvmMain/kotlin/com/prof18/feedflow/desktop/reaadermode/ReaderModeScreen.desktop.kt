@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.ArrowForward
@@ -57,6 +58,7 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
@@ -85,11 +87,13 @@ import com.prof18.feedflow.desktop.ui.components.DesktopPopupMenu
 import com.prof18.feedflow.desktop.ui.components.DesktopPopupMenuEntry
 import com.prof18.feedflow.desktop.ui.components.SnackbarHost
 import com.prof18.feedflow.desktop.ui.components.floatingSurface
+import com.prof18.feedflow.desktop.ui.components.onPointerPress
 import com.prof18.feedflow.desktop.utils.copyToClipboard
 import com.prof18.feedflow.desktop.utils.openUriSafely
 import com.prof18.feedflow.shared.presentation.ReaderModeViewModel
 import com.prof18.feedflow.shared.utils.getArchiveISUrl
 import kotlinx.collections.immutable.toPersistentList
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import org.jetbrains.jewel.foundation.theme.JewelTheme
 import org.jetbrains.jewel.ui.component.Icon
@@ -114,6 +118,8 @@ internal fun ReaderModeScreen(
     showBackButton: Boolean = true,
     isDetailFullscreen: Boolean = false,
     onToggleDetailFullscreen: (() -> Unit)? = null,
+    onEscape: ((articleId: String?) -> Unit)? = null,
+    focus: ReaderFocus = ReaderFocus(),
 ) {
     val readerModeViewModel = koinViewModel<ReaderModeViewModel>()
     val imageLoader = remember { DI.koin.get<ImageLoader>() }
@@ -133,17 +139,8 @@ internal fun ReaderModeScreen(
     val snackbarHostState = remember { DesktopFeedbackState() }
     val scope = rememberCoroutineScope()
     val uriHandler = LocalUriHandler.current
-    fun openExternalUrl(url: String) {
-        if (!uriHandler.openUriSafely(url)) {
-            scope.launch {
-                snackbarHostState.showFeedback(
-                    message = strings.browserLaunchError,
-                    duration = DesktopFeedbackDuration.Short,
-                    tone = DesktopFeedbackTone.Error,
-                )
-            }
-        }
-    }
+    fun openExternalUrl(url: String) =
+        uriHandler.openOrReport(url, scope, snackbarHostState, strings.browserLaunchError)
 
     val canNavigatePrevious by readerModeViewModel.canNavigateToPreviousState.collectAsState()
     val canNavigateNext by readerModeViewModel.canNavigateToNextState.collectAsState()
@@ -196,14 +193,18 @@ internal fun ReaderModeScreen(
         onDispose { menuCommands.article = null }
     }
 
-    LaunchedEffect(Unit) {
-        focusRequester.requestFocus()
+    SideEffect(state) { hoveredLink = null }
+
+    LaunchedEffect(articleId, focus.request) {
+        if (articleId != focus.keepOutFor) focusRequester.requestFocus()
     }
 
-    LaunchedEffect(state) {
-        hoveredLink = null
-        focusRequester.requestFocus()
-    }
+    val readerScrollState = rememberScrollState()
+    // The no-content fallback has nothing to scroll.
+    val readerScrollKeys = rememberReaderScrollKeys(
+        scrollState = readerScrollState,
+        enabled = state !is ReaderModeState.ContentNotAvailable,
+    )
 
     Box(
         modifier = Modifier
@@ -211,6 +212,8 @@ internal fun ReaderModeScreen(
             .background(JewelTheme.globalColors.panelBackground)
             .focusRequester(focusRequester)
             .focusable()
+            .onKeyEvent { keyEvent -> handleEscapeKey(keyEvent, articleId, onEscape, navigateBack) }
+            .onKeyEvent(readerScrollKeys)
             .onKeyEvent { keyEvent ->
                 handleKeyEvent(
                     keyEvent = keyEvent,
@@ -263,9 +266,10 @@ internal fun ReaderModeScreen(
                 imageLoader = imageLoader,
                 onOpenInBrowser = ::openExternalUrl,
                 onHoveredLinkChange = { hoveredLink = it },
-                modifier = Modifier.weight(1f).fillMaxSize(),
+                modifier = Modifier.weight(1f).fillMaxSize().onPointerPress { focusRequester.requestFocus() },
                 bodyFontFamily = bodyFontFamily,
                 headlineFontFamily = headlineFontFamily,
+                scrollState = readerScrollState,
             )
         }
 
@@ -329,6 +333,33 @@ internal fun ReaderModeScreen(
             }
         }
     }
+}
+
+private fun UriHandler.openOrReport(
+    url: String,
+    scope: CoroutineScope,
+    feedbackState: DesktopFeedbackState,
+    errorMessage: String,
+) {
+    if (openUriSafely(url)) return
+    scope.launch {
+        feedbackState.showFeedback(
+            message = errorMessage,
+            duration = DesktopFeedbackDuration.Short,
+            tone = DesktopFeedbackTone.Error,
+        )
+    }
+}
+
+private fun handleEscapeKey(
+    keyEvent: androidx.compose.ui.input.key.KeyEvent,
+    articleId: String?,
+    onEscape: ((articleId: String?) -> Unit)?,
+    navigateBack: () -> Unit,
+): Boolean {
+    if (keyEvent.type != KeyEventType.KeyDown || keyEvent.key != Key.Escape) return false
+    if (onEscape != null) onEscape(articleId) else navigateBack()
+    return true
 }
 
 private fun handleKeyEvent(
@@ -709,3 +740,10 @@ private fun ReaderToolbarAction(
         }
     }
 }
+
+// The reader takes focus when it opens an article or [request] changes, except for [keepOutFor]: an article opened
+// with the list's arrow keys leaves focus in the list, so the arrows keep moving.
+internal data class ReaderFocus(
+    val keepOutFor: String? = null,
+    val request: Int = 0,
+)

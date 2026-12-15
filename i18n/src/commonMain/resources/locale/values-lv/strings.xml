@@ -24,13 +24,10 @@
     <string name="new_category_hint">Jaunās kategorijas nosaukums</string>
     <string name="no_category">Nekategorizētie</string>
     <string name="add_feed_category_title">Kategorija</string>
-    <string name="delete_category_confirmation_title">Dzēst kategoriju?</string>
-    <string name="delete_category_close_button">Aizvērt</string>
     <string name="empty_feed_message">Šeit vairs nav ko lasīt!</string>
     <string name="import_dialog_title">Atlasiet OPML datni</string>
     <string name="generic_error_message">Piedodiet, kaut kas nogāja greizi :(</string>
     <string name="open_website_button">Atvērt vietni</string>
-    <string name="issue_report_title">Ziņot par FeedFlow problēmu</string>
     <string name="file_menu">Datne</string>
     <string name="feed_added_message">Pievienota %s ziņu plūsma</string>
     <string name="feed_url">Ziņu plūsmas URL</string>
@@ -77,7 +74,7 @@
     <string name="date_format_american">Mēnesis/Diena</string>
     <string name="settings_feed_list_title">Ziņu plūsmu saraksts</string>
     <string name="settings_sync_period_never">Nekad</string>
-    <string name="done_button">Labi</string>
+    <string name="ok_button">Labi</string>
     <string name="drawer_title_categories">Kategorijas</string>
     <string name="settings_app_title">Vispārīgie</string>
     <string name="drawer_title_feed_sources">Ziņu plūsmas</string>
@@ -170,7 +167,6 @@
     <string name="clear_old_articles_dialog_message">Vai tiešām vēlaties izdzēst vecos rakstus?</string>
     <string name="widget_configuration_confirm">Pievienot logrīku</string>
     <string name="settings_notifications_permission_request_button">Pieprasīt atļauju</string>
-    <string name="delete_feed_confirmation_title">Vai tiešām dzēst ziņu plūsmu?</string>
     <string name="delete_feed_button">Dzēst ziņu plūsmu</string>
     <string name="reader_mode_comments_button_content_description">Atvērt komentārus</string>
     <string name="previous_article">Iepriekšējais raksts</string>
@@ -193,7 +189,6 @@
     <string name="settings_save_reader_mode_content">Atverot rakstu, saglabāt tā saturu situācijām, kad nav piekļuves internetam</string>
     <string name="settings_prefetch_article_content">Iepriekš saglabāt raksta saturu situācijām, kad nav piekļuves internetam</string>
     <string name="search_no_data">Nekas nav atrasts, kas atbilstu %s.</string>
-    <string name="search_hint_subtitle">rezultāti parādīsies automātiski</string>
     <string name="backup_button">Veidot rezerves kopiju</string>
     <string name="reader_mode_fallback_open_browser_button">Atvērt pārlūkā</string>
     <string name="confirm_button">Apstiprināt</string>
@@ -223,7 +218,6 @@
     <string name="search_filter_bookmarks">Saglabātajos</string>
     <string name="articles_export_filter_description">Atlasiet, kādus rakstus vēlaties izgūt.</string>
     <string name="widget_background_color_preview">Priekšskatījums</string>
-    <string name="settings_about_and_support">Par lietotni un atbalsts</string>
     <string name="articles_export_done_message">Raksti izgūti</string>
     <string name="articles_import_done_message">Raksti ievietoti</string>
     <string name="settings_sync_period">Atsvaidzināt ziņu plūsmas fonā</string>

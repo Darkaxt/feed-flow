@@ -30,9 +30,8 @@
     <string name="invalid_rss_url">Sinu antud link ei ole korrektne RSS-uudisvoo link</string>
     <string name="import_export_opml_title">Import ja eksport</string>
     <string name="retry_button">Proovi uuesti</string>
-    <string name="done_button">Sobib</string>
+    <string name="ok_button">Sobib</string>
     <string name="wrong_link_report_title">Kuna järgnevad uudisvood polnud korrektsed, siis jäid lisamata</string>
-    <string name="issue_report_title">Teata FeedFlow veast või probleemist</string>
     <string name="issue_content_title">FeedFlow viga või probleem</string>
     <string name="missing_title_and_link">Uudisvoo pealkirja tuvastamisel tekkis viga</string>
     <string name="new_category_hint">Uue kategooria nimi</string>
@@ -52,7 +51,6 @@
     <string name="in_app_browser">Rakendusesisene brauser</string>
     <string name="search_no_data">Puudub otsinguvaste: %s.</string>
     <string name="search_placeholder">Otsi…</string>
-    <string name="search_hint_title">Alusta kirjutamist…</string>
     <string name="settings_title_feed">Uudisvoog</string>
     <string name="settings_accounts">Kasutajakontod</string>
     <string name="dropbox_sync_error">Dropboxiga ühenduse loomisel tekkis viga. Palun proovi uuesti</string>
@@ -86,7 +84,6 @@
     <string name="empty_screen_back_to_timeline">Tagasi ajajoonele</string>
     <string name="menu_mark_as_unread">Märgi mitteloetuks</string>
     <string name="rename_feed_source_name_button">Muuda nime</string>
-    <string name="search_hint_subtitle">tulemused ilmuvad automaatselt</string>
     <string name="link_copied_success">Lingi kopeerimine õnnestus!</string>
     <string name="accounts_description">Lisa kasutajakonto ning sünkrooni uudisvoogusid, kategooriaid, lugemise olekuid ja järjehoidjatesse salvestatud artikleid oma nutiseadmete vahel. \n \nTegemist on veel beetafunktsionaalsusega ning üht-teist võib ikka juhtuda (näiteks loetud artiklite teave ei pruugi olla korralikult sünkroonis). Täiendavate teenuste tugi lisandub tulevikus. \n \nSamaaegselt saad pruukida vaid ühte kasutajakontot.</string>
     <string name="settings_help_title">Abiteave</string>
@@ -134,14 +131,12 @@
     <string name="link_opening_preference_default">Sama, nagu rakenduse seadistustes</string>
     <string name="link_opening_preference_internal_browser">Rakendusesisene brauser</string>
     <string name="link_opening_preference_preferred_browser">Lemmikbrauser</string>
-    <string name="delete_category_confirmation_title">Kas kustutame kategooria?</string>
     <string name="settings_auto_delete_period_disabled">Pole kasutusel</string>
     <string name="settings_auto_delete_period_one_week">Ühe nädala möödumisel</string>
     <string name="settings_auto_delete_period_two_weeks">Kahe nädala möödumisel</string>
     <string name="settings_auto_delete_period_one_month">Ühe kuu möödumisel</string>
     <string name="fresh_rss_password_hint">FreshRSS-i API salasõna (Seadistused &gt; Profiil)</string>
     <string name="feed_url_help_text">Sisestada võid uudisvoo aadressi, veebisaidi võrguaadressi või YouTube\'i kanali lingi. Kui vähegi võimalik, siis tuvastame uudisvoo automaatselt</string>
-    <string name="delete_category_close_button">Sulge</string>
     <string name="settings_auto_delete">Kustuta vanad artiklid automaatselt</string>
     <string name="delete_category_confirmation_message">Kas sa oled kindel, et soovid selle kategooria kustutada? Siin leiduvad uudisvood tõstetakse kategooriasse „Kategoriseerimata“.</string>
     <string name="settings_hide_images">Peida artikli pilt</string>
@@ -203,7 +198,6 @@
     <string name="icloud_connection_error">Vabandust, ühenduse loomine iCloudiga ei õnnestu. Palun kontrolli, et oleksid sisse loginud, iCloud Drive on kasutusel ja sinu seadmes on piisavalt ruumi - error code: %s.</string>
     <string name="open_feed_settings">Uudisvoo seadistused</string>
     <string name="reader_mode_browser_button_content_description">Ava veebibrauseris</string>
-    <string name="delete_feed_confirmation_title">Kas kustutame uudisvoo?</string>
     <string name="delete_feed_confirmation_message">Kas sa oled kindel, et soovid selle uudisvoo kustutada? Seda tegevust ei saa tagasi pöörata.</string>
     <string name="delete_feed_button">Kustuta uudisvoog</string>
     <string name="feed_fetch_failed_tooltip">Uudisvoo uuendmine ei õnnestunud. Palun kontrolli, kas sait ikka töötab</string>
@@ -298,7 +292,6 @@
     <string name="reset_button">Lähtesta</string>
     <string name="settings_reading_behavior">Käitumine lugemisel</string>
     <string name="settings_sync_and_storage">Sünkroonimine ja andmeruum</string>
-    <string name="settings_about_and_support">Rakenduse teave ja kasutajatugi</string>
     <string name="bazqux_account_connected">Sinu BazQuxi konto ühendamine õnnestus</string>
     <string name="no_bazqux_sync_yet">Andmed on veel sünkroonimata</string>
     <string name="bazqux_last_sync">Viimane sünkroonimine: %s</string>
@@ -325,7 +318,6 @@
     <string name="settings_sync_period">Uuendamine taustal</string>
     <string name="settings_appearance">Välimus</string>
     <string name="delete_all_feeds_in_category">Kustuta kõik uudisvood</string>
-    <string name="delete_all_feeds_confirmation_title">Kas kustutad kõik selle kategooria uudisvood?</string>
     <string name="next">Järgmine</string>
     <string name="browser_launch_error">Lingi avamine ei õnnestu. Palun kontrolli veebibrauseri seadistusi.</string>
     <string name="choose_another_file_button">Vali muu fail</string>
@@ -483,7 +475,6 @@
     <string name="desktop_account_updating">Kasutajakonto on uuendamisel…</string>
     <string name="desktop_dropbox_restart_authorization">Alusta uuesti</string>
     <string name="desktop_dropbox_code_required">Sisesta Dropboxi autentimiskood.</string>
-    <string name="desktop_feed_selection_count">%d on valitud</string>
     <string name="desktop_clear_feed_selection">Eemalda valik</string>
     <string name="desktop_expand_all_feeds">Laienda kõik</string>
     <string name="desktop_collapse_all_feeds">Ahenda kõik</string>
@@ -495,7 +486,6 @@
     <string name="menu_window">Aken</string>
     <string name="menu_minimize">Minimeeri</string>
     <string name="menu_zoom">Suumimine</string>
-    <string name="menu_toggle_sidebar">Lülita külgpaan sisse/välja</string>
     <string name="desktop_new_category_menu">Uus kategooria…</string>
     <string name="desktop_settings_preview_title">Eelvaade</string>
     <string name="feed_suggestions_empty_catalog">Ühtegi uudisvoo soovitust pole saadaval.</string>

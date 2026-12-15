@@ -20,6 +20,7 @@ struct FeedSourceListScreenContent: View {
 
     @State private var showDeleteAllFeedsDialog = false
     @State private var feedSourcesToDelete: [FeedSource]?
+    @State private var categoryNameToDeleteAll: String?
 
     @State private var showDeleteFeedDialog = false
     @State private var feedToDelete: FeedSource?
@@ -31,6 +32,8 @@ struct FeedSourceListScreenContent: View {
 
     let deleteFeedSource: (FeedSource) -> Void
     let renameFeedSource: (FeedSource, String) -> Void
+    let pinFeedSource: (FeedSource) -> Void
+    let changeFeedCategory: (FeedSource) -> Void
     let deleteAllFeedsInCategory: ([FeedSource]) -> Void
     let onReorderCategories: ([FeedSourceState]) -> Void
     let onReorderFeedSources: ([FeedSource]) -> Void
@@ -106,29 +109,31 @@ struct FeedSourceListScreenContent: View {
             )
         }
         .alert(
-            feedFlowStrings.deleteAllFeedsConfirmationTitle,
+            feedFlowStrings.deleteAllFeedsInNamedCategoryTitle(categoryNameToDeleteAll ?? ""),
             isPresented: $showDeleteAllFeedsDialog
         ) {
-            Button(feedFlowStrings.deleteCategoryCloseButton, role: .cancel) {
+            Button(feedFlowStrings.cancelButton, role: .cancel) {
                 feedSourcesToDelete = nil
+                categoryNameToDeleteAll = nil
             }
-            Button(feedFlowStrings.deleteAllFeedsInCategory, role: .destructive) {
+            Button(feedFlowStrings.deleteFeed, role: .destructive) {
                 if let feedSources = feedSourcesToDelete {
                     deleteAllFeedsInCategory(feedSources)
                 }
                 feedSourcesToDelete = nil
+                categoryNameToDeleteAll = nil
             }
         } message: {
             Text(feedFlowStrings.deleteAllFeedsConfirmationMessage)
         }
         .alert(
-            feedFlowStrings.deleteFeedConfirmationTitle,
+            feedFlowStrings.deleteNamedTitle(feedToDelete?.title ?? ""),
             isPresented: $showDeleteFeedDialog
         ) {
             Button(feedFlowStrings.cancelButton, role: .cancel) {
                 feedToDelete = nil
             }
-            Button(feedFlowStrings.deleteFeedButton, role: .destructive) {
+            Button(feedFlowStrings.deleteFeed, role: .destructive) {
                 if let feed = feedToDelete {
                     deleteFeedSource(feed)
                 }
@@ -152,6 +157,8 @@ struct FeedSourceListScreenContent: View {
                             showDeleteFeedDialog = true
                         },
                         renameFeedSource: renameFeedSource,
+                        pinFeedSource: pinFeedSource,
+                        changeFeedCategory: changeFeedCategory,
                         clearVerification: onClearVerification,
                         verifyWebsite: onVerifyWebsite
                     )
@@ -166,6 +173,7 @@ struct FeedSourceListScreenContent: View {
                     .contextMenu {
                         Button(role: .destructive) {
                             feedSourcesToDelete = Array(feedState.feedSourcesWithoutCategory)
+                            categoryNameToDeleteAll = feedFlowStrings.noCategory
                             showDeleteAllFeedsDialog = true
                         } label: {
                             Label(
@@ -221,6 +229,8 @@ struct FeedSourceListScreenContent: View {
                 showDeleteFeedDialog = true
             },
             renameFeedSource: renameFeedSource,
+            pinFeedSource: pinFeedSource,
+            changeFeedCategory: changeFeedCategory,
             clearVerification: onClearVerification,
             verifyWebsite: onVerifyWebsite
         )
@@ -235,6 +245,7 @@ struct FeedSourceListScreenContent: View {
             .contextMenu {
                 Button(role: .destructive) {
                     feedSourcesToDelete = Array(feedSourceState.feedSources)
+                    categoryNameToDeleteAll = feedSourceState.categoryName ?? feedFlowStrings.noCategory
                     showDeleteAllFeedsDialog = true
                 } label: {
                     Label(
@@ -270,6 +281,8 @@ private struct FeedSourceListItem: View {
     private var appState
     @Environment(BrowserSelector.self)
     private var browserSelector
+    @Environment(\.openURL)
+    private var openURL
 
     let feedSource: FeedSource
     let recoveryState: FeedSourceRecoveryUiState?
@@ -281,6 +294,8 @@ private struct FeedSourceListItem: View {
 
     let deleteFeedSource: (FeedSource) -> Void
     let renameFeedSource: (FeedSource, String) -> Void
+    let pinFeedSource: (FeedSource) -> Void
+    let changeFeedCategory: (FeedSource) -> Void
     let clearVerification: (FeedSource) -> Void
     let verifyWebsite: (FeedSource) -> Void
 
@@ -292,6 +307,8 @@ private struct FeedSourceListItem: View {
         verificationAvailable: Bool,
         deleteFeedSource: @escaping (FeedSource) -> Void,
         renameFeedSource: @escaping (FeedSource, String) -> Void,
+        pinFeedSource: @escaping (FeedSource) -> Void,
+        changeFeedCategory: @escaping (FeedSource) -> Void,
         clearVerification: @escaping (FeedSource) -> Void,
         verifyWebsite: @escaping (FeedSource) -> Void
     ) {
@@ -301,6 +318,8 @@ private struct FeedSourceListItem: View {
         _feedSourceTitle = State(initialValue: feedSource.title)
         self.deleteFeedSource = deleteFeedSource
         self.renameFeedSource = renameFeedSource
+        self.pinFeedSource = pinFeedSource
+        self.changeFeedCategory = changeFeedCategory
         self.clearVerification = clearVerification
         self.verifyWebsite = verifyWebsite
     }
@@ -439,6 +458,14 @@ private struct FeedSourceListItem: View {
                     }
                 }
 
+                if let websiteUrl = feedSource.websiteUrlFallback() {
+                    Button {
+                        openWebsite(websiteUrl)
+                    } label: {
+                        Label(feedFlowStrings.openWebsiteButton, systemImage: "globe")
+                    }
+                }
+
                 NavigationLink {
                     feedSettings
                 } label: {
@@ -458,6 +485,23 @@ private struct FeedSourceListItem: View {
                 }
 
                 Button {
+                    changeFeedCategory(feedSource)
+                } label: {
+                    Label(feedFlowStrings.changeCategory, systemImage: "folder")
+                }
+
+                Button {
+                    pinFeedSource(feedSource)
+                } label: {
+                    Label(
+                        feedSource.isPinned ? feedFlowStrings.menuRemoveFromPinned : feedFlowStrings.menuAddToPinned,
+                        systemImage: feedSource.isPinned ? "pin.slash" : "pin"
+                    )
+                }
+
+                Divider()
+
+                Button(role: .destructive) {
                     deleteFeedSource(feedSource)
                 } label: {
                     Label(feedFlowStrings.deleteFeed, systemImage: "trash")
@@ -468,6 +512,15 @@ private struct FeedSourceListItem: View {
             if !isRenameEnabled {
                 feedSourceTitle = newTitle
             }
+        }
+    }
+
+    private func openWebsite(_ url: String) {
+        if browserSelector.openInAppBrowser() {
+            guard let url = URL(string: url) else { return }
+            appState.openInAppBrowser(url: url)
+        } else {
+            openURL(browserSelector.getUrlForDefaultBrowser(stringUrl: url))
         }
     }
 

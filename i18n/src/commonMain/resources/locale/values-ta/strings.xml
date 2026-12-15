@@ -51,10 +51,9 @@
     <string name="open_website_button">திறந்த வலைத்தளம்</string>
     <string name="invalid_rss_url">நீங்கள் வழங்கிய இணைப்பு செல்லுபடியாகும் RSS ஊட்டம் அல்ல</string>
     <string name="retry_button">மீண்டும் முயற்சிக்கவும்</string>
-    <string name="done_button">சரி</string>
+    <string name="ok_button">சரி</string>
     <string name="wrong_link_report_title">அவை செல்லுபடியாகாததால் பின்வரும் ஊட்டங்கள் சேர்க்கப்படவில்லை</string>
     <string name="database_error">ஊட்டங்களை மீட்டெடுக்கும் போது ஏதோ தவறு ஏற்பட்டது. பயன்பாட்டை மீண்டும் முயற்சிக்கவும் அல்லது மறுதொடக்கம் செய்யவும் - error code: %s :(</string>
-    <string name="issue_report_title">ஃபீட்ஃப்ளோவுடன் ஒரு சிக்கலைப் புகாரளிக்கவும்</string>
     <string name="issue_content_template">தயவுசெய்து சிக்கலை விவரிக்கவும், சிக்கல்களை ஏற்படுத்தும் RSS ஊட்டத்திற்கு ஒரு இணைப்பை வழங்கவும். உங்களால் முடிந்தால், தயவுசெய்து ஒரு திரை காட்சி மற்றும் OPML கோப்பை இணைக்கவும்</string>
     <string name="new_category_hint">புதிய வகை பெயர்</string>
     <string name="no_category">வகைப்படுத்தப்படாதது</string>
@@ -84,8 +83,6 @@
     <string name="about_menu_contribute_translations">மொழிபெயர்ப்புகளுக்கு உதவுங்கள்</string>
     <string name="rename_feed_source_name_button">மறுபெயரிடுங்கள்</string>
     <string name="search_placeholder">தேடுங்கள்…</string>
-    <string name="search_hint_title">தட்டச்சு செய்யத் தொடங்குங்கள்…</string>
-    <string name="search_hint_subtitle">முடிவுகள் தானாகவே தோன்றும்</string>
     <string name="link_copied_success">இணைப்பு வெற்றிகரமாக நகலெடுக்கப்பட்டது!</string>
     <string name="accounts_description">உங்கள் சாதனங்களுக்கு இடையில் தீவன சந்தாக்கள், வகைகள், படிப்பு மற்றும் புக்மார்க்கு செய்யப்பட்ட கட்டுரைகளை ஒத்திசைக்க ஒரு கணக்கை இணைக்கவும்.\n\n செயல்பாடு பீட்டாவில் உள்ளது, சிக்கல்கள் ஏற்படலாம் (எடுத்துக்காட்டாக, வாசிப்பு கட்டுரைகள் முழுமையாக ஒத்திசைக்கப்படாமல் போகலாம்). எதிர்காலத்தில் கூடுதல் சேவைகள் ஆதரிக்கப்படும்.\n\n ஒரே நேரத்தில் ஒரே ஒரு கணக்கு மட்டுமே ஆதரிக்கப்படுகிறது.</string>
     <string name="account_connect_button">இணை</string>

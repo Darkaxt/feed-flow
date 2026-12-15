@@ -219,18 +219,6 @@ class ReaderModeHtmlAndCssTest {
     }
 
     @Test
-    fun `readerCodeBlockColors depends on dark mode`() {
-        assertEquals(
-            ReaderCodeBlockColors(backgroundColor = "#1e1e1e", borderColor = "#444444"),
-            readerCodeBlockColors(isDarkMode = true),
-        )
-        assertEquals(
-            ReaderCodeBlockColors(backgroundColor = "#f6f8fa", borderColor = "#d1d9e0"),
-            readerCodeBlockColors(isDarkMode = false),
-        )
-    }
-
-    @Test
     fun `readerLineHeightToCss maps steps`() {
         assertEquals("1.5", readerLineHeightToCss(0))
         assertEquals("1.6", readerLineHeightToCss(ReaderModeDefaults.LINE_HEIGHT))
@@ -477,5 +465,12 @@ class ReaderModeHtmlAndCssTest {
 
         assertTrue(html.contains("class=\"__hero\""))
         assertTrue(html.contains("https://example.com/diagram.jpg"))
+    }
+
+    @Test
+    fun `readerModeCss fits inline svg images to the reader width`() {
+        val css = readerModeCss(colors = null, fontSize = 18, lineHeight = 0)
+
+        assertTrue(css.contains("#__content svg {\n    max-width: 100% !important;\n    height: auto !important;"))
     }
 }

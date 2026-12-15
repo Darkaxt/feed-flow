@@ -38,9 +38,8 @@
     <string name="invalid_rss_url">Lidhja që shtove nuk është një prurje RSS e vlefshme</string>
     <string name="import_export_opml_title">Importo dhe eksporto</string>
     <string name="retry_button">Provo sërish</string>
-    <string name="done_button">OK</string>
+    <string name="ok_button">OK</string>
     <string name="wrong_link_report_title">Prurjet e mëposhtme nuk u shtuan sepse nuk janë të vlefshme</string>
-    <string name="issue_report_title">Raporto një problem me FeedFlow</string>
     <string name="issue_content_title">Problem me FeedFlow</string>
     <string name="issue_content_template">Të lutem përshkruaj problemin, specifiko platformën që po përdor, versionin e aplikacionit dhe jep një lidhje të prurjes RSS që shkakton problemet. Nëse mundesh, bashkëngjit edhe një pamje të ekranit dhe skedarin OPML</string>
     <string name="missing_title_and_link">Ndodhi një gabim gjatë marrjes së titullit të prurjes</string>
@@ -80,8 +79,6 @@
     <string name="in_app_browser">Shfletues brenda aplikacionit</string>
     <string name="search_no_data">Nuk ka përputhje për %s.</string>
     <string name="search_placeholder">Kërko…</string>
-    <string name="search_hint_title">Fillo të shkruash…</string>
-    <string name="search_hint_subtitle">rezultatet do të shfaqen automatikisht</string>
     <string name="link_copied_success">Lidhja u kopjua me sukses!</string>
     <string name="settings_title_feed">Prurje</string>
     <string name="settings_accounts">Llogari</string>

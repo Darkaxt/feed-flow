@@ -64,19 +64,19 @@ knownRegions:
 packages:
   Firebase:
     url: https://github.com/firebase/firebase-ios-sdk
-    exactVersion: 13.2.0
+    exactVersion: 13.3.0
   SwiftyDropbox:
     url: https://github.com/dropbox/SwiftyDropbox
     exactVersion: 10.2.4
   Nuke:
     url: https://github.com/kean/Nuke
-    exactVersion: 13.2.3
+    exactVersion: 14.0.0
   SwiftDraw:
     url: https://github.com/swhitty/SwiftDraw
-    exactVersion: 0.30.0
+    exactVersion: 0.31.0
   Collections:
     url: https://github.com/apple/swift-collections
-    exactVersion: 1.7.6
+    exactVersion: 1.7.7
   GoogleSignIn:
     url: https://github.com/google/GoogleSignIn-iOS
     exactVersion: 10.1.0
@@ -85,12 +85,12 @@ packages:
     exactVersion: 5.5.1
   TelemetryDeck:
     url: https://github.com/TelemetryDeck/SwiftSDK
-    exactVersion: 2.14.2
+    exactVersion: 2.14.3
   Reader:
     path: Packages/Reader
   RevenueCat:
     url: https://github.com/RevenueCat/purchases-ios-spm.git
-    exactVersion: 5.103.2
+    exactVersion: 5.109.0
 
 aggregateTargets:
   FeedFlowKitBuilder:
@@ -279,6 +279,7 @@ targets:
       - path: Source/Accounts/GoogleDrive/Data/GoogleDrivePlatformClient.swift
       - path: Source/Accounts/GoogleDrive/Data/GoogleDriveServiceClient.swift
       - path: Source/Accounts/GoogleDrive/Data/GoogleDriveServiceClientImpl.swift
+      - path: Source/Accounts/GoogleDrive/Data/GoogleDriveScope.swift
       - path: Source/UI/Style/Spacing.swift
       - path: Source/Utils/SVGImageDecoder.swift
     settings:
@@ -362,6 +363,7 @@ targets:
       - path: Source/Accounts/GoogleDrive/Data/GoogleDrivePlatformClient.swift
       - path: Source/Accounts/GoogleDrive/Data/GoogleDriveServiceClient.swift
       - path: Source/Accounts/GoogleDrive/Data/GoogleDriveServiceClientImpl.swift
+      - path: Source/Accounts/GoogleDrive/Data/GoogleDriveScope.swift
       - path: Source/DI/Koin.swift
       - path: Source/UI/Style/Spacing.swift
       - path: Source/Utils/FeedConditionalGetURLProtocol.swift
@@ -513,6 +515,7 @@ targets:
     sources:
       - path: Tests/Notifications
       - path: Source/Notifications/IOSArticleNotifier.swift
+      - path: Source/Notifications/IOSNotifier.swift
       - path: Source/Notifications/NotificationImageAttachmentLoader.swift
       - path: Source/Notifications/NotificationDeepLinkStore.swift
       - path: Source/Notifications/ReadNotificationWatcher.swift

@@ -39,9 +39,8 @@
     <string name="invalid_rss_url">Sağladığınız bağlantı geçerli bir RSS akışı değil</string>
     <string name="import_export_opml_title">İçe ve Dışa Aktarma</string>
     <string name="retry_button">Tekrar dene</string>
-    <string name="done_button">Tamam</string>
+    <string name="ok_button">Tamam</string>
     <string name="wrong_link_report_title">Aşağıdaki akışlar geçersiz oldukları için eklenmedi</string>
-    <string name="issue_report_title">FeedFlow ile ilgili bir sorun bildirin</string>
     <string name="issue_content_title">FeedFlow ile ilgili sorun</string>
     <string name="issue_content_template">Lütfen sorunu açıklayın, kullandığınız platformu ve uygulama sürümünü belirtin ve soruna neden olan RSS akışının bağlantısını sağlayın. Mümkünse lütfen bir ekran görüntüsü ve OPML dosyasını da ekleyin.</string>
     <string name="missing_title_and_link">Akış başlığı alınırken bir hata oluştu</string>
@@ -81,8 +80,6 @@
     <string name="in_app_browser">Uygulama içi tarayıcı</string>
     <string name="search_no_data">\"%s\" için eşleşme bulunamadı.</string>
     <string name="search_placeholder">Ara…</string>
-    <string name="search_hint_title">Yazmaya başlayın…</string>
-    <string name="search_hint_subtitle">sonuçlar otomatik olarak görünecektir</string>
     <string name="link_copied_success">Bağlantı başarıyla kopyalandı!</string>
     <string name="settings_title_feed">Akış</string>
     <string name="settings_accounts">Hesaplar</string>
@@ -141,9 +138,7 @@
     <string name="link_opening_preference_default">Uygulama ayarıyla aynı</string>
     <string name="link_opening_preference_internal_browser">Uygulama içi tarayıcı</string>
     <string name="link_opening_preference_preferred_browser">Favori tarayıcı</string>
-    <string name="delete_category_confirmation_title">Kategori silinsin mi?</string>
     <string name="delete_category_confirmation_message">Bu kategoriyi silmek istediğinizden emin misiniz? Bu kategorideki akışlar \"Kategorisiz\" bölümüne taşınacaktır.</string>
-    <string name="delete_category_close_button">Kapat</string>
     <string name="settings_auto_delete">Eski makaleleri otomatik sil</string>
     <string name="settings_auto_delete_period_disabled">Devre dışı</string>
     <string name="settings_auto_delete_period_one_week">Bir haftalık</string>
@@ -231,7 +226,6 @@
     <string name="delete_feed_confirmation_message">Bu akışı silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.</string>
     <string name="blocked_word_added">Engellenen kelime eklendi.</string>
     <string name="bazqux_login_subscription_expired">Giriş başarısız: aboneliğinizin süresi dolmuş</string>
-    <string name="desktop_feed_selection_count">%d seçildi</string>
     <string name="delete_all_feeds_in_category">Tüm akışları sil</string>
     <string name="widget_preview_info">Bu önizleme hakkında</string>
     <string name="mark_all_read_dialog_message">Tüm makaleleri okundu olarak işaretlemek istediğinizden emin misiniz?</string>
@@ -259,7 +253,6 @@
     <string name="feed_suggestions_empty_catalog">Hiç akış önerisi yok.</string>
     <string name="settings_clear_image_cache_dialog_message">Bu işlem önbelleğe alınmış tüm görselleri silecektir. Makalelerinize göz attığınızda görseller yeniden indirilecektir.</string>
     <string name="desktop_delete_selected_feeds_title">Seçilen akışlar silinsin mi?</string>
-    <string name="delete_feed_confirmation_title">Akış silinsin mi?</string>
     <string name="audio_return_to_episode">Bölüme dön</string>
     <string name="article_report_send">Gönder</string>
     <string name="widget_appearance_title">Görünüm</string>
@@ -331,7 +324,6 @@
     <string name="widget_content_section_title">İçerik</string>
     <string name="article_open_mode_full_article_short">Okuyucu (web sitesi)</string>
     <string name="expand_category_button_content_description">\"%s\" kategorisini genişlet</string>
-    <string name="menu_toggle_sidebar">Kenar çubuğunu aç/kapat</string>
     <string name="settings_clear_downloaded_articles_dialog_title">İndirilen makaleler temizlensin mi?</string>
     <string name="desktop_accounts_backup_services_title">Yedekleme hizmetleri</string>
     <string name="desktop_accounts_local_title">Bu cihazda</string>
@@ -356,7 +348,6 @@
     <string name="no_google_drive_sync_yet">Veriler henüz Google Drive ile eşitlenmedi. Bir eşitleme başlatmak için yedekle düğmesine tıklayın</string>
     <string name="settings_notification_mode_grouped">Tümü bir arada</string>
     <string name="feed_suggestions_title">Akış Önerileri</string>
-    <string name="settings_about_and_support">Hakkında ve destek</string>
     <string name="menu_window">Pencere</string>
     <string name="article_report_failed">Rapor gönderilemedi. Lütfen tekrar deneyin.</string>
     <string name="reader_mode_no_content_message">Bu makale herhangi bir içerik barındırmıyor ve web\'de açmak için bir bağlantı bulunmuyor.</string>
@@ -466,7 +457,6 @@
     <string name="google_drive_desktop_sync_description">Google Drive hesabınızı bağlamak için aşağıdaki düğmeye tıklayın. Kimlik doğrulaması için bir tarayıcı penceresi açılacaktır. Giriş işlemini tamamladıktan sonra bu uygulamaya dönebilirsiniz.</string>
     <string name="date_format_day_month_dot">Gün.Ay</string>
     <string name="mark_all_below_as_read_confirmation_title">Aşağıdakilerin tümü okundu olarak işaretlensin mi?</string>
-    <string name="delete_all_feeds_confirmation_title">Kategorideki tüm akışlar silinsin mi?</string>
     <string name="desktop_accounts_manage_button">Hesabı yönet</string>
     <string name="reader_mode_tts_preparing">Makale sesi hazırlanıyor…</string>
     <string name="about_menu_faq">SSS</string>

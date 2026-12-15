@@ -273,9 +273,22 @@ compose {
                     }
                 }
 
-                modules("java.instrument", "java.sql", "jdk.unsupported", "jdk.httpserver")
+                // jdk.accessibility holds the Java Access Bridge that AWT loads on Windows
+                // whenever the OS reports an assistive-technology client (#1744).
+                // jdk.charsets holds Big5, EUC-KR, Shift_JIS and the other non-java.base page encodings.
+                modules(
+                    "java.instrument",
+                    "java.sql",
+                    "jdk.unsupported",
+                    "jdk.httpserver",
+                    "jdk.accessibility",
+                    "jdk.charsets",
+                )
 
-                val distributionFormats = mutableListOf(
+                // No TargetFormat.AppImage: since Compose 1.13 packageAppImage writes into the
+                // createDistributable directory that packageDeb/packageRpm read, which Gradle rejects.
+                // .scripts/package-appimage.sh packages the createReleaseDistributable output instead.
+                targetFormats(
                     TargetFormat.Dmg,
                     TargetFormat.Pkg,
                     TargetFormat.Msi,
@@ -283,10 +296,6 @@ compose {
                     TargetFormat.Deb,
                     TargetFormat.Rpm,
                 )
-                if (isLinux) {
-                    distributionFormats += TargetFormat.AppImage
-                }
-                targetFormats(*distributionFormats.toTypedArray())
                 packageName = "FeedFlow"
                 packageVersion = appVersionName()
 

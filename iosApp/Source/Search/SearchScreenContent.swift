@@ -9,12 +9,15 @@ struct SearchScreenContent: View {
     private var browserSelector
     @Environment(AppState.self)
     private var appState
+    @Environment(\.dismiss)
+    private var dismiss
 
     @Binding var searchText: String
     let searchState: SearchState
     let searchFilter: SearchFilter
     let currentFeedFilter: FeedFilter?
     let feedFontSizes: FeedFontSizes
+    let swipeActions: SwipeActions
     var feedItemDisplaySettings = FeedItemDisplaySettings(
         isHideUnreadDotEnabled: false,
         isHideFeedSourceEnabled: false,
@@ -25,6 +28,7 @@ struct SearchScreenContent: View {
     @State private var pendingMarkAllFeedItemId: String = ""
     @State private var showMarkAllAboveConfirmation = false
     @State private var showMarkAllBelowConfirmation = false
+    @State private var feedSourceToEdit: EditFeedSheetItem?
 
     let readerModeViewModel: ReaderModeViewModel
     let onReaderModeNavigate: (() -> Void)?
@@ -38,22 +42,38 @@ struct SearchScreenContent: View {
 
     @State private var isOnScreen = false
 
+    private var scopes: [SearchFilter] {
+        if currentFeedFilter?.label != nil {
+            return [.currentFeed, .all, .unread, .read, .bookmarks]
+        }
+        return [.all, .unread, .read, .bookmarks]
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             SearchFilterChipsRow(
+                filters: scopes,
                 selectedFilter: searchFilter,
-                currentFeedFilter: currentFeedFilter,
-                onFilterSelected: { filter in
-                    onSearchFilterSelected(filter)
-                }
+                label: { $0.label(currentFeedLabel: currentFeedFilter?.label) },
+                onFilterSelected: onSearchFilterSelected
             )
 
             makeSearchContent()
         }
+        .navigationTitle(feedFlowStrings.searchButtonContentDescription)
+        .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $searchText, isPresented: $isPresented, placement: .toolbar)
+        // Cancel leaves the screen: iOS clears the query before this runs. Opening a result keeps the
+        // query, so it stays.
+        .onChange(of: isPresented) {
+            if !isPresented, isOnScreen, searchText.isEmpty {
+                dismiss()
+            }
+        }
         .confirmationDialog(
             title: feedFlowStrings.markAllAboveAsReadConfirmationTitle,
             message: feedFlowStrings.markAllAboveAsReadConfirmationMessage,
+            confirmLabel: feedFlowStrings.menuMarkAsRead,
             isPresented: $showMarkAllAboveConfirmation,
             onConfirm: {
                 onMarkAllAboveAsRead(pendingMarkAllFeedItemId)
@@ -62,11 +82,19 @@ struct SearchScreenContent: View {
         .confirmationDialog(
             title: feedFlowStrings.markAllBelowAsReadConfirmationTitle,
             message: feedFlowStrings.markAllBelowAsReadConfirmationMessage,
+            confirmLabel: feedFlowStrings.menuMarkAsRead,
             isPresented: $showMarkAllBelowConfirmation,
             onConfirm: {
                 onMarkAllBelowAsRead(pendingMarkAllFeedItemId)
             }
         )
+        .sheet(item: $feedSourceToEdit) { item in
+            EditFeedScreen(feedSource: item.feedSource)
+                .environment(appState)
+                .environment(browserSelector)
+                .toggleStyle(BlueToggleStyle())
+                .snackbarPresentationSurface()
+        }
     }
 
     func makeSearchContent() -> some View {
@@ -116,10 +144,10 @@ struct SearchScreenContent: View {
         case .emptyState:
             ContentUnavailableView(
                 label: {
-                    Label(feedFlowStrings.searchHintTitle, systemImage: "magnifyingglass")
+                    Label(feedFlowStrings.searchEmptyTitle, systemImage: "magnifyingglass")
                 },
                 description: {
-                    Text(feedFlowStrings.searchHintSubtitle)
+                    Text(feedFlowStrings.searchEmptySubtitle)
                 }
             )
 
@@ -162,10 +190,33 @@ struct SearchScreenContent: View {
         .contentShape(Rectangle())
         .listRowInsets(EdgeInsets())
         .hoverEffect()
+        .modifier(
+            FeedItemSwipeActions(
+                feedItem: feedItem,
+                swipeActions: swipeActions,
+                onBookmarkClick: onBookmarkClick,
+                onReadStatusClick: onReadStatusClick
+            )
+        )
         .contextMenu {
-            makeSearchItemContextMenu(feedItem: feedItem)
-                .environment(browserSelector)
-                .environment(appState)
+            FeedItemContextMenu(
+                feedItem: feedItem,
+                onBookmarkClick: onBookmarkClick,
+                onReadStatusClick: onReadStatusClick,
+                onMarkAllAboveAsRead: { feedItemId in
+                    pendingMarkAllFeedItemId = feedItemId
+                    showMarkAllAboveConfirmation = true
+                },
+                onMarkAllBelowAsRead: { feedItemId in
+                    pendingMarkAllFeedItemId = feedItemId
+                    showMarkAllBelowConfirmation = true
+                },
+                onOpenFeedSettings: { feedSource in
+                    feedSourceToEdit = EditFeedSheetItem(feedSource: feedSource)
+                }
+            )
+            .environment(browserSelector)
+            .environment(appState)
         }
     }
 
@@ -231,157 +282,6 @@ struct SearchScreenContent: View {
             appState.navigate(route: CommonViewRoute.readerMode)
         }
     }
-
-    @ViewBuilder
-    private func makeSearchItemContextMenu(feedItem: FeedItem) -> some View {
-        VStack {
-            makeMarkAllAboveAsReadButton(feedItem: feedItem)
-            makeMarkAllBelowAsReadButton(feedItem: feedItem)
-            Divider()
-            if feedItem.commentsUrl != nil {
-                makeCommentsButton(feedItem: feedItem)
-                Divider()
-            }
-            makeBookmarkButton(feedItem: feedItem)
-            makeReadUnreadButton(feedItem: feedItem)
-        }
-    }
-
-    @ViewBuilder
-    private func makeReadUnreadButton(feedItem: FeedItem) -> some View {
-        Button {
-            onReadStatusClick(FeedItemId(id: feedItem.id), !feedItem.isRead)
-        } label: {
-            if feedItem.isRead {
-                Label(feedFlowStrings.menuMarkAsUnread, systemImage: "envelope.badge")
-            } else {
-                Label(feedFlowStrings.menuMarkAsRead, systemImage: "envelope.open")
-            }
-        }
-    }
-
-    @ViewBuilder
-    private func makeMarkAllAboveAsReadButton(feedItem: FeedItem) -> some View {
-        Button {
-            pendingMarkAllFeedItemId = feedItem.id
-            showMarkAllAboveConfirmation = true
-        } label: {
-            Label(feedFlowStrings.menuMarkAllAboveAsRead, systemImage: "chevron.up.2")
-        }
-    }
-
-    @ViewBuilder
-    private func makeMarkAllBelowAsReadButton(feedItem: FeedItem) -> some View {
-        Button {
-            pendingMarkAllFeedItemId = feedItem.id
-            showMarkAllBelowConfirmation = true
-        } label: {
-            Label(feedFlowStrings.menuMarkAllBelowAsRead, systemImage: "chevron.down.2")
-        }
-    }
-
-    @ViewBuilder
-    private func makeBookmarkButton(feedItem: FeedItem) -> some View {
-        Button {
-            onBookmarkClick(FeedItemId(id: feedItem.id), !feedItem.isBookmarked)
-        } label: {
-            if feedItem.isBookmarked {
-                Label(feedFlowStrings.menuRemoveFromBookmark, systemImage: "bookmark.slash")
-            } else {
-                Label(feedFlowStrings.menuAddToBookmark, systemImage: "bookmark")
-            }
-        }
-    }
-
-    @ViewBuilder
-    private func makeCommentsButton(feedItem: FeedItem) -> some View {
-        if let commentsUrl = feedItem.commentsUrl {
-            Button {
-                if browserSelector.openInAppBrowser() {
-                    if let url = URL(string: commentsUrl) {
-                        if browserSelector.isValidForInAppBrowser(url) {
-                            appState.openInAppBrowser(url: url)
-                        } else {
-                            openURL(browserSelector.getUrlForDefaultBrowser(stringUrl: commentsUrl))
-                        }
-                    }
-                } else {
-                    openURL(browserSelector.getUrlForDefaultBrowser(stringUrl: commentsUrl))
-                }
-            } label: {
-                Label(feedFlowStrings.menuOpenComments, systemImage: "bubble.left.and.bubble.right")
-            }
-        }
-    }
-}
-
-private struct SearchFilterChipsRow: View {
-    let selectedFilter: SearchFilter
-    let currentFeedFilter: FeedFilter?
-    let onFilterSelected: (SearchFilter) -> Void
-
-    private var currentFeedLabel: String? {
-        currentFeedFilter?.label
-    }
-
-    private var filters: [SearchFilter] {
-        if currentFeedLabel != nil {
-            return [.currentFeed, .all, .read, .bookmarks]
-        }
-        return [.all, .read, .bookmarks]
-    }
-
-    var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
-                ForEach(filters, id: \.self) { filter in
-                    SearchFilterChip(
-                        label: filter.label(currentFeedLabel: currentFeedLabel),
-                        isSelected: filter == selectedFilter,
-                        accessibilityIdentifier: SearchAccessibilityIdentifiers.filter(filter),
-                        onTap: {
-                            onFilterSelected(filter)
-                        }
-                    )
-                }
-            }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 8)
-        }
-    }
-}
-
-private struct SearchFilterChip: View {
-    let label: String
-    let isSelected: Bool
-    let accessibilityIdentifier: String
-    let onTap: () -> Void
-
-    var body: some View {
-        Button(action: onTap) {
-            Text(label)
-                .font(.subheadline)
-                .fontWeight(isSelected ? .semibold : .regular)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
-                .background(
-                    RoundedRectangle(cornerRadius: 8)
-                        .fill(isSelected ? Color.accentColor.opacity(0.15) : Color.clear)
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: 8)
-                        .stroke(
-                            isSelected ? Color.accentColor : Color.secondary.opacity(0.3),
-                            lineWidth: isSelected ? 1.5 : 1
-                        )
-                )
-        }
-        .buttonStyle(.plain)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(label)
-        .accessibilityAddTraits(isSelected ? [.isSelected] : [])
-        .accessibilityIdentifier(accessibilityIdentifier)
-    }
 }
 
 private extension SearchFilter {
@@ -391,6 +291,8 @@ private extension SearchFilter {
             return currentFeedLabel ?? feedFlowStrings.searchFilterAll
         case .all:
             return feedFlowStrings.searchFilterAll
+        case .unread:
+            return feedFlowStrings.searchFilterUnread
         case .read:
             return feedFlowStrings.searchFilterRead
         case .bookmarks:

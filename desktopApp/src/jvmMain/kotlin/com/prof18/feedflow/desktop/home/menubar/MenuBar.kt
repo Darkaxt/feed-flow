@@ -23,7 +23,7 @@ fun FrameWindowScope.FeedFlowMenuBar(
     state: MenuBarState,
     actions: MenuBarActions,
 ) {
-    val isMacOS = getDesktopOS().isMacOs()
+    val os = getDesktopOS()
     val menuCommands = LocalDesktopMenuCommands.current
     val userFeedbackReporter = DI.koin.get<UserFeedbackReporter>()
     val menuBarViewModel = koinViewModel<MenuBarViewModel>()
@@ -35,6 +35,7 @@ fun FrameWindowScope.FeedFlowMenuBar(
         onAddFeed = { actions.onAddFeedClick() },
         onEditFeed = actions.onEditFeedClick,
         onFeedSuggestionsClick = actions.onFeedSuggestionsClick,
+        onMarkAllReadClick = { actions.onMarkAllReadClick() },
     )
     val viewMenuCallbacks = ViewMenuCallbacks(
         onShowReadItemsToggled = menuBarViewModel::updateShowReadItemsOnTimeline,
@@ -49,35 +50,37 @@ fun FrameWindowScope.FeedFlowMenuBar(
                 ),
             )
         },
+        onAboutClick = actions.onAboutClick,
     )
 
     MenuBar {
         FileMenu(
-            isMacOS = isMacOS,
+            os = os,
             state = state,
             actions = actions,
         )
 
         FeedMenu(
-            isMacOS = isMacOS,
+            os = os,
             state = state,
             callbacks = feedMenuCallbacks,
         )
 
         ViewMenu(
-            isMacOS = isMacOS,
+            os = os,
             settingsState = settingsState,
             callbacks = viewMenuCallbacks,
             commands = menuCommands,
         )
 
-        ArticleMenu(isMacOS = isMacOS, article = menuCommands.article)
+        ArticleMenu(os = os, article = menuCommands.article)
 
-        if (isMacOS) {
+        if (os.isMacOs()) {
             WindowMenu(window)
         }
 
         HelpMenu(
+            os = os,
             callbacks = helpMenuCallbacks,
         )
     }
@@ -94,6 +97,7 @@ data class MenuBarActions(
     val onExitClick: () -> Unit,
     val onEditFeedClick: (FeedSource) -> Unit = {},
     val onFeedSuggestionsClick: () -> Unit = {},
+    val onAboutClick: () -> Unit = {},
 )
 
 data class MenuBarState(

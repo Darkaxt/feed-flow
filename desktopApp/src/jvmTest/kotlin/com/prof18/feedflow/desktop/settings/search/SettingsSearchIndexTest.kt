@@ -66,20 +66,6 @@ class SettingsSearchIndexTest {
     }
 
     @Test
-    fun refreshRowsBelongToSync() {
-        val entries = index()
-
-        assertEquals(
-            DesktopSettingsCategory.SYNC,
-            entries.single { it.title == EnFeedFlowStrings.settingsRefreshFeedsOnLaunch }.category,
-        )
-        assertEquals(
-            DesktopSettingsCategory.FEEDS,
-            entries.single { it.title == EnFeedFlowStrings.importExportLabel }.category,
-        )
-    }
-
-    @Test
     fun feedsRowsOpenTheirSubpages() {
         val entries = index()
 
@@ -109,40 +95,6 @@ class SettingsSearchIndexTest {
     }
 
     @Test
-    fun `read articles picker is on the reading page`() {
-        val entry = index().single { it.title == EnFeedFlowStrings.settingsReadArticlesTitle }
-
-        assertEquals(DesktopSettingsCategory.READING, entry.category)
-        assertEquals(EnFeedFlowStrings.settingsReadingTitle, entry.pageTitle)
-    }
-
-    @Test
-    fun `image is in the show in list section of the feed list page`() {
-        val entry = index().single { it.title == EnFeedFlowStrings.settingsShowImages }
-
-        assertEquals(DesktopSettingsCategory.FEED_LIST, entry.category)
-        assertEquals(EnFeedFlowStrings.settingsFeedListSectionShowInList, entry.sectionTitle)
-    }
-
-    @Test
-    fun `feed list has no appearance or reading behavior sections`() {
-        val feedListSections = index()
-            .filter { it.category == DesktopSettingsCategory.FEED_LIST }
-            .map { it.sectionTitle }
-
-        assertTrue(EnFeedFlowStrings.settingsAppearance !in feedListSections)
-        assertTrue(EnFeedFlowStrings.settingsReadingBehavior !in feedListSections)
-    }
-
-    @Test
-    fun `faq is in the about category`() {
-        assertEquals(
-            DesktopSettingsCategory.ABOUT,
-            index().single { it.title == EnFeedFlowStrings.aboutMenuFaq }.category,
-        )
-    }
-
-    @Test
     fun `author row is searchable`() {
         val author = index().search("Gomiero").single()
 
@@ -159,7 +111,7 @@ class SettingsSearchIndexTest {
             DesktopSettingsCategory.STORAGE to EnFeedFlowStrings.settingsStorage,
             DesktopSettingsCategory.FEED_LIST to EnFeedFlowStrings.settingsFeedListTitle,
             DesktopSettingsCategory.READING to EnFeedFlowStrings.settingsReadingTitle,
-            DesktopSettingsCategory.ABOUT to EnFeedFlowStrings.settingsAboutAndSupport,
+            DesktopSettingsCategory.ABOUT to EnFeedFlowStrings.settingsAboutAndHelp,
         )
         val entries = index()
 

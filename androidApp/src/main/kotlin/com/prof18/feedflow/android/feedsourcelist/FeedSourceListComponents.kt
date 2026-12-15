@@ -93,6 +93,7 @@ internal fun FeedSourcesWithCategoryList(
     onDeleteFeedSourceClick: (FeedSource) -> Unit,
     onRenameFeedSourceClick: (FeedSource, String) -> Unit,
     onPinFeedClick: (FeedSource) -> Unit,
+    onChangeFeedCategoryClick: (FeedSource) -> Unit,
     onOpenWebsite: (String) -> Unit,
     onDeleteAllFeedsInCategory: (List<FeedSource>) -> Unit,
     isEditMode: Boolean,
@@ -143,6 +144,7 @@ internal fun FeedSourcesWithCategoryList(
                     onRenameFeedSourceClick = onRenameFeedSourceClick,
                     onEditFeedClick = onEditFeedClick,
                     onPinFeedClick = onPinFeedClick,
+                    onChangeFeedCategoryClick = onChangeFeedCategoryClick,
                     onOpenWebsite = onOpenWebsite,
                     dragHandle = feedSourceReorderHandle(
                         enabled = isEditMode && canReorderUncategorizedFeedSources,
@@ -175,6 +177,11 @@ internal fun FeedSourcesWithCategoryList(
                             },
                             animationSpec = spring(),
                         )
+                        val headerText = if (feedSourceState.categoryName != null) {
+                            requireNotNull(feedSourceState.categoryName)
+                        } else {
+                            LocalFeedFlowStrings.current.noCategory
+                        }
                         Row(
                             modifier = Modifier
                                 .testTag(FeedSourceListE2eIds.category(feedSourceState.categoryId?.value))
@@ -197,12 +204,6 @@ internal fun FeedSourcesWithCategoryList(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween,
                         ) {
-                            val headerText = if (feedSourceState.categoryName != null) {
-                                requireNotNull(feedSourceState.categoryName)
-                            } else {
-                                LocalFeedFlowStrings.current.noCategory
-                            }
-
                             Text(
                                 modifier = Modifier.weight(1f),
                                 text = headerText,
@@ -249,6 +250,7 @@ internal fun FeedSourcesWithCategoryList(
                         CategoryHeaderContextMenu(
                             showMenu = showCategoryMenu,
                             feedSources = feedSourceState.feedSources,
+                            categoryName = headerText,
                             hideMenu = { showCategoryMenu = false },
                             onDeleteAllFeedsClick = onDeleteAllFeedsInCategory,
                         )
@@ -276,6 +278,7 @@ internal fun FeedSourcesWithCategoryList(
                             onRenameFeedSourceClick = onRenameFeedSourceClick,
                             onEditFeedClick = onEditFeedClick,
                             onPinFeedClick = onPinFeedClick,
+                            onChangeFeedCategoryClick = onChangeFeedCategoryClick,
                             onOpenWebsite = onOpenWebsite,
                             dragHandle = feedSourceReorderHandle(
                                 enabled = isEditMode && canReorderFeedSources,
@@ -410,6 +413,7 @@ private fun FeedSourceItem(
     onDeleteFeedSourceClick: (FeedSource) -> Unit,
     onRenameFeedSourceClick: (FeedSource, String) -> Unit,
     onPinFeedClick: (FeedSource) -> Unit,
+    onChangeFeedCategoryClick: (FeedSource) -> Unit,
     onOpenWebsite: (String) -> Unit,
     dragHandle: (@Composable () -> Unit)?,
     modifier: Modifier = Modifier,
@@ -553,6 +557,7 @@ private fun FeedSourceItem(
                         isEditEnabled = true
                     },
                     onPinFeedClick = onPinFeedClick,
+                    onChangeFeedCategoryClick = onChangeFeedCategoryClick,
                     onOpenWebsite = onOpenWebsite,
                 )
             }

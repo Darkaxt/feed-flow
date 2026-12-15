@@ -21,6 +21,7 @@ import com.prof18.feedflow.core.utils.getDesktopOS
 import com.prof18.feedflow.core.utils.isMacOs
 import com.prof18.feedflow.desktop.di.DI
 import com.prof18.feedflow.desktop.main.LocalDesktopMenuCommands
+import com.prof18.feedflow.desktop.reaadermode.ReaderFocus
 import com.prof18.feedflow.desktop.reaadermode.ReaderModeScreen
 import com.prof18.feedflow.desktop.ui.DesktopFeedbackState
 import com.prof18.feedflow.desktop.ui.FeedListActions
@@ -49,11 +50,14 @@ internal fun DesktopHomeScaffold(
     onShowNewArticlesClicked: () -> Unit,
     currentReaderArticle: FeedItemUrlInfo?,
     onReaderClosed: () -> Unit,
-    onEmptyStateClick: () -> Unit,
-    onImportExportClick: () -> Unit = {},
+    onAccountsClick: () -> Unit,
+    onImportFeedsClick: () -> Unit = {},
+    readerFocus: ReaderFocus = ReaderFocus(),
     searchContent: (@Composable () -> Unit)? = null,
     revealArticleId: String? = null,
     onArticleRevealed: () -> Unit = {},
+    listFocusArticleId: String? = null,
+    onListFocusArticleIdChange: (String?) -> Unit = {},
 ) {
     DesktopHomeWorkspace(
         displayState = displayState,
@@ -67,13 +71,16 @@ internal fun DesktopHomeScaffold(
         pendingNewArticlesCount = pendingNewArticlesCount,
         onShowNewArticlesClicked = onShowNewArticlesClicked,
         currentReaderArticle = currentReaderArticle,
+        readerFocus = readerFocus,
         onReaderClosed = onReaderClosed,
-        onEmptyStateClick = onEmptyStateClick,
-        onImportExportClick = onImportExportClick,
+        onAccountsClick = onAccountsClick,
+        onImportFeedsClick = onImportFeedsClick,
         multiPane = true,
         searchContent = searchContent,
         revealArticleId = revealArticleId,
         onArticleRevealed = onArticleRevealed,
+        listFocusArticleId = listFocusArticleId,
+        onListFocusArticleIdChange = onListFocusArticleIdChange,
     )
 }
 
@@ -89,14 +96,17 @@ internal fun DesktopHomeWorkspace(
     onSearchClick: () -> Unit,
     pendingNewArticlesCount: Int,
     onShowNewArticlesClicked: () -> Unit,
-    onEmptyStateClick: () -> Unit,
-    onImportExportClick: () -> Unit,
+    onAccountsClick: () -> Unit,
+    onImportFeedsClick: () -> Unit,
     multiPane: Boolean,
     currentReaderArticle: FeedItemUrlInfo? = null,
+    readerFocus: ReaderFocus = ReaderFocus(),
     onReaderClosed: () -> Unit = {},
     searchContent: (@Composable () -> Unit)? = null,
     revealArticleId: String? = null,
     onArticleRevealed: () -> Unit = {},
+    listFocusArticleId: String? = null,
+    onListFocusArticleIdChange: (String?) -> Unit = {},
 ) {
     val scope = rememberCoroutineScope()
     val reduceMotion = LocalReduceMotion.current
@@ -124,18 +134,8 @@ internal fun DesktopHomeWorkspace(
         SideEffect(currentReaderArticle) {
             if (currentReaderArticle == null && state.isReaderFullscreen) state.toggleReaderFullscreen()
         }
-        val toggleSidebar: () -> Unit = {
-            if (layout.canDockSidebar) {
-                state.toggleDrawer()
-            } else {
-                scope.launch {
-                    if (drawerState.isOpen) drawerState.close() else drawerState.open()
-                }
-            }
-        }
-        val menuCommands = LocalDesktopMenuCommands.current
-        SideEffect { menuCommands.toggleSidebar = toggleSidebar }
-        DisposableEffect(menuCommands) { onDispose { menuCommands.toggleSidebar = null } }
+        val toggleSidebar = sidebarMenuCommands(layout, state, drawerState)
+        val sidebarShown = isSidebarShown(layout, drawerState.isOpen)
         val drawerContent: @Composable () -> Unit = {
             Box(
                 Modifier.fillMaxSize()
@@ -183,7 +183,12 @@ internal fun DesktopHomeWorkspace(
                             }
                             DesktopHomeScreenContent(
                                 displayState = displayState,
-                                feedListActions = feedListActions,
+                                // An article opened from the keyboard would cover the list when the panes can't split.
+                                feedListActions = if (layout.canSplit) {
+                                    feedListActions
+                                } else {
+                                    feedListActions.copy(previewArticle = null)
+                                },
                                 feedManagementActions = feedManagementActions,
                                 shareBehavior = shareBehavior,
                                 listState = listState,
@@ -192,14 +197,16 @@ internal fun DesktopHomeWorkspace(
                                 onSearchClick = onSearchClick,
                                 pendingNewArticlesCount = pendingNewArticlesCount,
                                 onShowNewArticlesClicked = onShowNewArticlesClicked,
-                                onImportExportClick = onImportExportClick,
+                                onImportFeedsClick = onImportFeedsClick,
                                 isGridLayoutAllowed = !multiPane,
-                                isDrawerOpen = layout.isSidebarDocked || drawerState.isOpen,
+                                isDrawerOpen = sidebarShown,
                                 onDrawerMenuClick = toggleSidebar,
-                                onEmptyStateClick = onEmptyStateClick,
+                                onAccountsClick = onAccountsClick,
                                 selectedArticleId = currentReaderArticle?.id,
                                 revealArticleId = revealArticleId,
                                 onArticleRevealed = onArticleRevealed,
+                                focusArticleId = listFocusArticleId,
+                                onArticleFocused = { onListFocusArticleIdChange(null) },
                                 modifier = Modifier.fillMaxSize(),
                             )
                         }
@@ -210,7 +217,20 @@ internal fun DesktopHomeWorkspace(
                                 .background(JewelTheme.globalColors.panelBackground)
                                 .padding(top = topPadding),
                         ) {
-                            ReaderPane(currentReaderArticle, onReaderClosed, layout.canSplit, state)
+                            ReaderPane(
+                                currentReaderArticle = currentReaderArticle,
+                                readerFocus = readerFocus,
+                                onReaderClosed = onReaderClosed,
+                                canSplit = layout.canSplit,
+                                state = state,
+                                onEscape = { articleId ->
+                                    when {
+                                        state.isReaderFullscreen && layout.canSplit -> state.toggleReaderFullscreen()
+                                        layout.listWidth == 0.dp -> onReaderClosed()
+                                    }
+                                    if (searchContent == null) onListFocusArticleIdChange(articleId)
+                                },
+                            )
                         }
                     },
                 )
@@ -222,9 +242,11 @@ internal fun DesktopHomeWorkspace(
 @Composable
 private fun ReaderPane(
     currentReaderArticle: FeedItemUrlInfo?,
+    readerFocus: ReaderFocus,
     onReaderClosed: () -> Unit,
     canSplit: Boolean,
     state: DesktopWorkspaceState,
+    onEscape: (String?) -> Unit,
 ) {
     if (currentReaderArticle != null) {
         ReaderModeScreen(
@@ -233,6 +255,8 @@ private fun ReaderPane(
             showBackButton = !canSplit,
             isDetailFullscreen = state.isReaderFullscreen,
             onToggleDetailFullscreen = state::toggleReaderFullscreen.takeIf { canSplit },
+            onEscape = onEscape,
+            focus = readerFocus,
         )
     } else {
         ReaderEmptyState()
@@ -244,3 +268,31 @@ internal val toolbarHeight = 56.dp
 internal val listPaneTopContentFadeHeight = 30.dp
 internal val listPaneTopContentPadding = 4.dp
 internal val listPaneMaxContentWidth = 720.dp
+
+/** Registers the View menu's sidebar toggle, which follows whether the sidebar is shown, and returns it. */
+@Composable
+private fun sidebarMenuCommands(
+    layout: DesktopWorkspaceLayout,
+    state: DesktopWorkspaceState,
+    drawerState: DrawerState,
+): () -> Unit {
+    val toggleSidebar: () -> Unit = {
+        when {
+            // An overlay left open after the window widened closes before the docked preference changes.
+            drawerState.isOpen && !layout.isSidebarDocked -> drawerState.close()
+            layout.canDockSidebar -> state.toggleDrawer()
+            else -> drawerState.open()
+        }
+    }
+    val menuCommands = LocalDesktopMenuCommands.current
+    SideEffect { menuCommands.toggleSidebar = toggleSidebar }
+    val sidebarShown = isSidebarShown(layout, drawerState.isOpen)
+    SideEffect(sidebarShown) { menuCommands.isSidebarVisible = sidebarShown }
+    DisposableEffect(menuCommands) {
+        onDispose {
+            menuCommands.toggleSidebar = null
+            menuCommands.isSidebarVisible = false
+        }
+    }
+    return toggleSidebar
+}
